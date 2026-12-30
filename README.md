@@ -6,4 +6,4 @@ Concept landing page for **Volterra** — regenerative energy farms combining so
 
 ## Stack
 
-- Static single-page HTML/CSS (`index.html`) hosted on GitHub Pages
+- Static HTML/CSS/JS (`index.html` landing page + `deck.html` 10-page interactive investor deck) hosted on GitHub Pages
