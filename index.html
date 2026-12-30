@@ -3,24 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Volterra — Regenerative Energy Farms</title>
+<title>Volterra — Regenerative Energy Farms · Southern Alberta</title>
+<meta name="description" content="Volterra builds integrated regenerative energy farms in Southern Alberta — combining elevated bifacial solar, wind capture, and patent-pending land-use infrastructure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --cream: #F5F0E8;
-    --earth: #2C2416;
+    --cream: #F6F2EA;
+    --cream-deep: #ECE6DA;
+    --paper: #FBF9F4;
+    --earth: #1D170E;
+    --earth-soft: #2B2317;
+    --earth-text: #453928;
     --gold: #C8922A;
     --gold-light: #E8B84B;
-    --sage: #4A6741;
-    --sage-light: #7A9E70;
-    --sky: #6B8FA8;
-    --muted: #8A7D6A;
-    --border: rgba(44,36,22,0.12);
+    --gold-pale: rgba(200, 146, 42, 0.12);
+    --sage: #3D5B39;
+    --sage-light: #6E9467;
+    --sage-pale: rgba(61, 91, 57, 0.08);
+    --sky: #5A829E;
+    --muted: #7C705E;
+    --border: rgba(29, 23, 14, 0.11);
+    --border-light: rgba(246, 242, 234, 0.12);
     --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'DM Mono', monospace;
+    --radius: 6px;
+    --shadow-sm: 0 2px 12px rgba(29, 23, 14, 0.05);
+    --shadow-md: 0 12px 36px rgba(29, 23, 14, 0.09);
+    --shadow-lg: 0 24px 64px rgba(29, 23, 14, 0.18);
   }
 
   html { scroll-behavior: smooth; }
@@ -28,21 +42,34 @@
   body {
     background: var(--cream);
     color: var(--earth);
-    font-family: var(--font-serif);
-    font-size: 18px;
+    font-family: var(--font-sans);
+    font-size: 16px;
     line-height: 1.65;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* ── NOISE TEXTURE OVERLAY ── */
+  /* Subtle paper grain */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
     pointer-events: none;
     z-index: 999;
-    opacity: 0.6;
+    opacity: 0.55;
+  }
+
+  /* ── SCROLL PROGRESS ── */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    z-index: 120;
+    transition: width 0.08s linear;
   }
 
   /* ── NAVIGATION ── */
@@ -50,27 +77,50 @@
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 100;
-    padding: 20px 48px;
+    padding: 16px 48px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    backdrop-filter: blur(12px);
-    background: rgba(245,240,232,0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(246, 242, 234, 0.86);
     border-bottom: 1px solid var(--border);
-    transition: all 0.3s ease;
+    transition: box-shadow 0.25s ease, background 0.25s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(246, 242, 234, 0.94);
+    box-shadow: 0 4px 20px rgba(29, 23, 14, 0.06);
   }
 
   .logo {
     font-family: var(--font-serif);
-    font-size: 22px;
-    font-weight: 300;
-    letter-spacing: 0.18em;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--earth);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  .logo span { color: var(--gold); }
+  .logo-accent { color: var(--gold); }
+  .logo-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 10px rgba(200, 146, 42, 0.5);
+  }
 
-  nav a {
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+
+  nav a:not(.logo) {
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.12em;
@@ -79,34 +129,78 @@
     text-transform: uppercase;
     transition: color 0.2s;
   }
-  nav a:hover { color: var(--earth); }
+  nav a:not(.logo):hover { color: var(--earth); }
 
-  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-deck {
+    color: var(--sage) !important;
+    border: 1px solid rgba(61, 91, 57, 0.3);
+    padding: 8px 14px;
+    border-radius: 3px;
+    background: rgba(61, 91, 57, 0.05);
+  }
+  .nav-deck:hover {
+    background: var(--sage);
+    color: var(--cream) !important;
+  }
 
   .nav-cta {
     background: var(--earth);
     color: var(--cream) !important;
-    padding: 10px 22px;
-    border-radius: 2px;
+    padding: 9px 20px;
+    border-radius: 3px;
+    transition: background 0.2s, color 0.2s !important;
   }
   .nav-cta:hover { background: var(--gold) !important; color: var(--earth) !important; }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 10px;
+    cursor: pointer;
+    color: var(--earth);
+  }
+
+  .mobile-drawer {
+    display: none;
+    position: fixed;
+    top: 63px;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - 63px);
+    overflow-y: auto;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px 28px;
+    z-index: 99;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .mobile-drawer.open { display: flex; }
+  .mobile-drawer a {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--earth);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-drawer a:last-child { border-bottom: none; }
 
   /* ── HERO ── */
   .hero {
     min-height: 100vh;
+    padding: 112px 64px 72px;
+    max-width: 1360px;
+    margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-left {
-    padding: 140px 48px 80px 64px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-    z-index: 2;
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 56px;
+    align-items: center;
   }
 
   .hero-eyebrow {
@@ -115,26 +209,26 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--gold);
-    margin-bottom: 24px;
-    display: flex;
+    margin-bottom: 22px;
+    display: inline-flex;
     align-items: center;
     gap: 12px;
   }
   .hero-eyebrow::before {
     content: '';
     display: block;
-    width: 32px;
+    width: 28px;
     height: 1px;
     background: var(--gold);
   }
 
   h1 {
     font-family: var(--font-serif);
-    font-size: clamp(52px, 6vw, 88px);
+    font-size: clamp(50px, 5.4vw, 82px);
     font-weight: 300;
-    line-height: 1.0;
-    letter-spacing: -0.01em;
-    margin-bottom: 32px;
+    line-height: 1.01;
+    letter-spacing: -0.015em;
+    margin-bottom: 26px;
     color: var(--earth);
   }
   h1 em {
@@ -143,143 +237,280 @@
   }
 
   .hero-sub {
-    font-size: 19px;
+    font-size: 17px;
     font-weight: 300;
-    color: var(--muted);
-    max-width: 460px;
-    margin-bottom: 48px;
-    line-height: 1.7;
+    color: var(--earth-text);
+    max-width: 500px;
+    margin-bottom: 34px;
+    line-height: 1.75;
   }
 
   .hero-actions {
     display: flex;
-    gap: 16px;
+    gap: 14px;
     align-items: center;
     flex-wrap: wrap;
+    margin-bottom: 34px;
   }
 
   .btn-primary {
     background: var(--earth);
     color: var(--cream);
-    padding: 16px 36px;
+    padding: 15px 30px;
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     text-decoration: none;
-    border-radius: 2px;
+    border-radius: 3px;
     transition: all 0.25s ease;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--earth);
   }
-  .btn-primary:hover { background: var(--gold); color: var(--earth); transform: translateY(-1px); }
+  .btn-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--earth);
+    transform: translateY(-1px);
+  }
 
-  .btn-secondary {
+  .btn-outline {
+    background: transparent;
+    color: var(--earth);
+    padding: 15px 24px;
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    border: 1px solid rgba(29, 23, 14, 0.22);
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-outline:hover {
+    border-color: var(--sage);
+    color: var(--sage);
+    background: var(--sage-pale);
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .trust-pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
-    text-decoration: none;
+    background: rgba(29, 23, 14, 0.04);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .trust-pill .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sage-light);
+  }
+
+  /* ── INTERACTIVE HERO SIMULATOR CARD ── */
+  .sim-card {
+    background: var(--earth);
+    color: var(--cream);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(232, 184, 75, 0.2);
+  }
+
+  .sim-header {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-light);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .sim-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-light);
     display: flex;
     align-items: center;
     gap: 8px;
-    transition: color 0.2s;
   }
-  .btn-secondary:hover { color: var(--earth); }
-  .btn-secondary::after { content: '↓'; }
 
-  .hero-right {
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7AC76B;
+    box-shadow: 0 0 8px #7AC76B;
+    animation: blink 2.2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .season-tabs {
+    display: flex;
+    gap: 6px;
+  }
+  .season-btn {
+    background: rgba(246, 242, 234, 0.06);
+    border: 1px solid rgba(246, 242, 234, 0.12);
+    color: rgba(246, 242, 234, 0.65);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .season-btn:hover { color: var(--cream); border-color: rgba(232, 184, 75, 0.4); }
+  .season-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--earth);
+    font-weight: 500;
+  }
+
+  .sim-stage {
     position: relative;
+    aspect-ratio: 560 / 290;
+    width: 100%;
     overflow: hidden;
+    transition: background 0.5s ease;
   }
 
-  /* Geometric sun illustration */
-  .hero-visual {
-    position: absolute;
-    inset: 0;
+  .sim-stage svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .sim-controls {
+    padding: 16px 22px;
+    border-top: 1px solid var(--border-light);
+    background: rgba(0, 0, 0, 0.18);
+  }
+
+  .slider-row {
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .slider-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(246, 242, 234, 0.6);
+    white-space: nowrap;
+  }
+  .slider-time {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--gold-light);
+    min-width: 54px;
+    text-align: right;
   }
 
-  .sun-ring {
-    position: absolute;
+  input[type="range"].volterra-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(246, 242, 234, 0.16);
+    outline: none;
+    padding: 0;
+    border: none;
+  }
+  input[type="range"].volterra-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
-    border: 1px solid var(--gold);
-    animation: rotate-slow linear infinite;
-  }
-  .sun-ring:nth-child(1) { width: 480px; height: 480px; opacity: 0.08; animation-duration: 80s; }
-  .sun-ring:nth-child(2) { width: 380px; height: 380px; opacity: 0.12; animation-duration: 60s; animation-direction: reverse; }
-  .sun-ring:nth-child(3) { width: 280px; height: 280px; opacity: 0.18; animation-duration: 40s; }
-  .sun-ring:nth-child(4) { width: 180px; height: 180px; opacity: 0.3; animation-duration: 25s; animation-direction: reverse; }
-
-  @keyframes rotate-slow {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    background: var(--gold-light);
+    border: 2px solid var(--earth);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(232, 184, 75, 0.6);
   }
 
-  .sun-core {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--gold-light), var(--gold));
-    box-shadow: 0 0 60px rgba(200,146,42,0.3), 0 0 120px rgba(200,146,42,0.1);
-    animation: pulse-glow 4s ease-in-out infinite;
+  .sim-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
   }
-
-  @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 60px rgba(200,146,42,0.3), 0 0 120px rgba(200,146,42,0.1); }
-    50% { box-shadow: 0 0 80px rgba(200,146,42,0.5), 0 0 160px rgba(200,146,42,0.2); }
+  .sim-metric {
+    background: rgba(246, 242, 234, 0.05);
+    border: 1px solid rgba(246, 242, 234, 0.09);
+    border-radius: 5px;
+    padding: 10px 12px;
   }
-
-  /* Ray lines */
-  .ray {
-    position: absolute;
-    width: 1px;
-    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
-    transform-origin: center bottom;
-    animation: ray-pulse 3s ease-in-out infinite;
-    opacity: 0.4;
+  .sim-metric-val {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.1;
   }
-
-  @keyframes ray-pulse {
-    0%, 100% { opacity: 0.3; }
-    50% { opacity: 0.6; }
-  }
-
-  /* Field silhouette at bottom of hero-right */
-  .field-silhouette {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 160px;
-    overflow: hidden;
+  .sim-metric-val.gold { color: var(--gold-light); }
+  .sim-metric-val.sage { color: #8EC084; }
+  .sim-metric-lbl {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: rgba(246, 242, 234, 0.5);
+    margin-top: 3px;
   }
 
   /* ── STATS BAR ── */
   .stats-bar {
     background: var(--earth);
-    padding: 28px 64px;
+    padding: 34px 64px;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 0;
+    border-top: 1px solid rgba(232, 184, 75, 0.15);
+    border-bottom: 1px solid rgba(232, 184, 75, 0.15);
   }
 
   .stat-item {
-    padding: 0 32px;
-    border-right: 1px solid rgba(245,240,232,0.1);
+    padding: 0 28px;
+    border-right: 1px solid rgba(246, 242, 234, 0.1);
     text-align: center;
   }
-  .stat-item:first-child { border-left: none; padding-left: 0; }
   .stat-item:last-child { border-right: none; }
 
   .stat-num {
     font-family: var(--font-serif);
-    font-size: 38px;
+    font-size: 42px;
     font-weight: 300;
     color: var(--gold-light);
-    line-height: 1;
+    line-height: 1.05;
     display: block;
     margin-bottom: 6px;
   }
@@ -287,14 +518,21 @@
   .stat-label {
     font-family: var(--font-mono);
     font-size: 10px;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(245,240,232,0.5);
+    color: rgba(246, 242, 234, 0.65);
+    display: block;
+  }
+  .stat-sub {
+    font-size: 12px;
+    color: rgba(246, 242, 234, 0.38);
+    margin-top: 3px;
+    display: block;
   }
 
   /* ── SECTIONS ── */
   section {
-    padding: 100px 64px;
+    padding: 96px 64px;
     max-width: 1280px;
     margin: 0 auto;
   }
@@ -305,7 +543,7 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--gold);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -320,115 +558,250 @@
 
   h2 {
     font-family: var(--font-serif);
-    font-size: clamp(36px, 4vw, 56px);
+    font-size: clamp(36px, 3.8vw, 54px);
     font-weight: 300;
-    line-height: 1.1;
-    margin-bottom: 24px;
+    line-height: 1.08;
+    margin-bottom: 20px;
+    color: var(--earth);
   }
   h2 em { font-style: italic; color: var(--gold); }
 
   .lead {
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 300;
     color: var(--muted);
-    max-width: 640px;
-    line-height: 1.7;
+    max-width: 650px;
+    line-height: 1.75;
   }
 
-  /* ── ABOUT SECTION ── */
+  /* ── INTERACTIVE 3-LAYER ARCHITECTURE ── */
   .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-    margin-top: 64px;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 64px;
+    align-items: start;
+    margin-top: 56px;
   }
 
   .about-text p {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 300;
-    color: #4A3D2A;
+    color: var(--earth-text);
     line-height: 1.8;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
-  .about-diagram {
-    position: relative;
-    height: 400px;
+  .layer-explorer {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .layer-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--border);
+    background: var(--cream-deep);
+  }
+  .layer-tab {
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border);
+    padding: 14px 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .layer-tab:last-child { border-right: none; }
+  .layer-tab:hover { color: var(--earth); background: rgba(255, 255, 255, 0.4); }
+  .layer-tab.active {
+    background: var(--paper);
+    color: var(--earth);
+    font-weight: 500;
+    box-shadow: inset 0 -2px 0 var(--gold);
+  }
+
+  .layer-diagram-wrap {
+    padding: 20px 24px 8px;
+    background: var(--paper);
+  }
+
+  .svg-zone {
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+  }
+  .svg-zone.dimmed { opacity: 0.28; }
+
+  .layer-detail {
+    padding: 20px 24px 24px;
+    border-top: 1px solid var(--border);
+    background: var(--cream);
+  }
+  .layer-detail-head {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
+    margin-bottom: 8px;
+    gap: 12px;
   }
-
-  /* SVG farm diagram inline */
+  .layer-detail h4 {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--earth);
+  }
+  .layer-pill {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: var(--sage-pale);
+    color: var(--sage);
+    border: 1px solid rgba(61, 91, 57, 0.2);
+    white-space: nowrap;
+  }
+  .layer-pill.nda {
+    background: var(--gold-pale);
+    color: #9A6B15;
+    border-color: rgba(200, 146, 42, 0.3);
+  }
+  .layer-detail p {
+    font-size: 14px;
+    color: var(--earth-text);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .layer-specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .layer-spec {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 8px 10px;
+  }
+  .layer-spec strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--earth);
+    font-weight: 500;
+  }
+  .layer-spec span {
+    font-size: 11px;
+    color: var(--muted);
+  }
 
   /* ── PILLARS ── */
-  .pillars-section { background: var(--earth); }
-  .pillars-section * { color: var(--cream); }
+  .pillars-section { background: var(--earth); color: var(--cream); }
+  .pillars-section h2 { color: var(--cream); }
   .pillars-section .section-tag { color: var(--gold-light); }
   .pillars-section .section-tag::before { background: var(--gold-light); }
   .pillars-section h2 em { color: var(--gold-light); }
-  .pillars-section .lead { color: rgba(245,240,232,0.6); }
+  .pillars-section .lead { color: rgba(246, 242, 234, 0.65); }
 
   .pillars-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 2px;
-    margin-top: 60px;
-    background: rgba(245,240,232,0.06);
-    border: 1px solid rgba(245,240,232,0.08);
+    gap: 18px;
+    margin-top: 52px;
   }
 
   .pillar {
-    padding: 48px 44px;
-    border: 1px solid rgba(245,240,232,0.06);
-    transition: background 0.3s ease;
+    padding: 38px 36px;
+    background: rgba(246, 242, 234, 0.03);
+    border: 1px solid rgba(246, 242, 234, 0.09);
+    border-radius: 8px;
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
     position: relative;
-    overflow: hidden;
   }
-  .pillar:hover { background: rgba(200,146,42,0.05); }
+  .pillar:hover {
+    background: rgba(200, 146, 42, 0.06);
+    border-color: rgba(232, 184, 75, 0.3);
+    transform: translateY(-2px);
+  }
 
-  .pillar-icon {
-    font-size: 28px;
+  .pillar-featured {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(200, 146, 42, 0.09), rgba(61, 91, 57, 0.08));
+    border-color: rgba(232, 184, 75, 0.25);
+  }
+
+  .pillar-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: rgba(232, 184, 75, 0.12);
+    border: 1px solid rgba(232, 184, 75, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin-bottom: 20px;
-    display: block;
-    line-height: 1;
+    color: var(--gold-light);
   }
 
   .pillar h3 {
     font-family: var(--font-serif);
-    font-size: 26px;
-    font-weight: 300;
+    font-size: 28px;
+    font-weight: 400;
     margin-bottom: 12px;
     color: var(--cream);
   }
 
   .pillar p {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 300;
-    color: rgba(245,240,232,0.55);
-    line-height: 1.7;
+    color: rgba(246, 242, 234, 0.68);
+    line-height: 1.75;
   }
 
   .pillar-badge {
     position: absolute;
-    top: 20px;
-    right: 20px;
+    top: 22px;
+    right: 22px;
     font-family: var(--font-mono);
     font-size: 9px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    background: rgba(200,146,42,0.15);
+    background: rgba(200, 146, 42, 0.18);
     color: var(--gold-light);
-    padding: 5px 10px;
-    border-radius: 2px;
-    border: 1px solid rgba(200,146,42,0.2);
+    padding: 5px 11px;
+    border-radius: 99px;
+    border: 1px solid rgba(232, 184, 75, 0.3);
   }
 
-  /* ── PATENT SECTION ── */
+  .pillar-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .pillar-chip {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(246, 242, 234, 0.75);
+    background: rgba(246, 242, 234, 0.06);
+    border: 1px solid rgba(246, 242, 234, 0.1);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  /* ── PATENT BAR ── */
   .patent-bar {
     background: var(--sage);
-    padding: 40px 64px;
+    padding: 32px 64px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -438,289 +811,625 @@
   .patent-text {
     font-family: var(--font-mono);
     font-size: 12px;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(245,240,232,0.9);
+    color: rgba(246, 242, 234, 0.94);
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
   }
 
   .patent-badge {
-    background: rgba(245,240,232,0.12);
-    border: 1px solid rgba(245,240,232,0.25);
+    background: rgba(246, 242, 234, 0.14);
+    border: 1px solid rgba(246, 242, 234, 0.28);
     color: var(--cream);
     font-family: var(--font-mono);
     font-size: 10px;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    padding: 8px 18px;
-    border-radius: 2px;
+    padding: 7px 14px;
+    border-radius: 3px;
     white-space: nowrap;
   }
 
   .patent-note {
     font-size: 14px;
     font-weight: 300;
-    color: rgba(245,240,232,0.6);
+    color: rgba(246, 242, 234, 0.78);
     font-family: var(--font-serif);
     font-style: italic;
-    max-width: 480px;
+    max-width: 500px;
   }
 
-  /* ── OPPORTUNITY SECTION ── */
+  /* ── OPPORTUNITY & INTERACTIVE CALCULATOR ── */
   .opportunity-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 56px;
     align-items: start;
-    margin-top: 64px;
+    margin-top: 52px;
   }
 
   .opp-text p {
-    font-size: 18px;
+    font-size: 15.5px;
     font-weight: 300;
-    color: #4A3D2A;
+    color: var(--earth-text);
     line-height: 1.8;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
-  .opp-financials {
+  .incentive-list {
+    margin-top: 24px;
+    display: grid;
+    gap: 10px;
+  }
+  .incentive-item {
+    background: var(--paper);
     border: 1px solid var(--border);
+    border-left: 3px solid var(--sage);
     border-radius: 4px;
-    overflow: hidden;
+    padding: 12px 16px;
+  }
+  .incentive-item strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--earth);
+    margin-bottom: 2px;
+  }
+  .incentive-item span {
+    font-size: 13px;
+    color: var(--muted);
   }
 
-  .fin-header {
+  .calc-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .calc-header {
     background: var(--earth);
-    padding: 20px 28px;
+    color: var(--cream);
+    padding: 20px 24px;
+  }
+  .calc-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .calc-title {
     font-family: var(--font-mono);
     font-size: 10px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(245,240,232,0.5);
+    color: var(--gold-light);
+  }
+  .grid-tier-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: rgba(110, 148, 103, 0.22);
+    color: #A8D49E;
+    border: 1px solid rgba(110, 148, 103, 0.35);
+  }
+
+  .scale-pills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .scale-btn {
+    background: rgba(246, 242, 234, 0.07);
+    border: 1px solid rgba(246, 242, 234, 0.14);
+    color: rgba(246, 242, 234, 0.72);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 8px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .scale-btn:hover { border-color: var(--gold-light); color: var(--cream); }
+  .scale-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--earth);
+    font-weight: 500;
+  }
+
+  .itc-toggle-row {
+    padding: 12px 24px;
+    background: var(--cream-deep);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .itc-toggle-row label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--earth);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .switch {
+    position: relative;
+    width: 38px;
+    height: 20px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(29, 23, 14, 0.2);
+    border-radius: 99px;
+    cursor: pointer;
+    transition: background 0.2s;
+    padding: 0;
+    border: none;
+  }
+  .switch:checked { background: var(--sage); }
+  .switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--paper);
+    transition: transform 0.2s;
+  }
+  .switch:checked::after { transform: translateX(18px); }
+
+  .calc-sub-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+  .calc-sub-cell {
+    padding: 12px 24px;
+    border-right: 1px solid var(--border);
+  }
+  .calc-sub-cell:last-child { border-right: none; }
+  .calc-sub-cell small {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+  }
+  .calc-sub-cell strong {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--earth);
+    font-weight: 500;
   }
 
   .fin-row {
-    padding: 16px 28px;
+    padding: 13px 24px;
     border-bottom: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     transition: background 0.15s;
   }
-  .fin-row:last-child { border-bottom: none; }
-  .fin-row:hover { background: rgba(200,146,42,0.04); }
+  .fin-row:hover { background: rgba(200, 146, 42, 0.04); }
 
   .fin-label {
-    font-size: 15px;
-    font-weight: 300;
+    font-size: 14px;
     color: var(--muted);
   }
 
   .fin-value {
     font-family: var(--font-serif);
-    font-size: 22px;
-    font-weight: 300;
+    font-size: 23px;
+    font-weight: 500;
     color: var(--earth);
   }
-
   .fin-value.highlight { color: var(--sage); }
 
   .hidden-row {
-    padding: 16px 28px;
+    padding: 11px 24px;
     border-bottom: 1px solid var(--border);
-    background: rgba(74,103,65,0.04);
+    background: rgba(61, 91, 57, 0.035);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
-
   .hidden-label {
-    font-size: 13px;
+    font-size: 12px;
     font-family: var(--font-mono);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: var(--sage-light);
+    color: var(--sage);
     display: flex;
     align-items: center;
     gap: 8px;
   }
-  .lock-icon { font-size: 12px; }
+  .nda-tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--paper);
+  }
 
-  /* ── LOCATION SECTION ── */
+  .rev-bar-wrap {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--cream);
+  }
+  .rev-bar-legend {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .rev-bar-track {
+    height: 10px;
+    border-radius: 99px;
+    overflow: hidden;
+    display: flex;
+    background: rgba(29, 23, 14, 0.08);
+  }
+  .rev-bar-solar { background: var(--gold); transition: width 0.35s ease; }
+  .rev-bar-wind { background: var(--sky); transition: width 0.35s ease; }
+  .rev-bar-nda { background: var(--sage); transition: width 0.35s ease; }
+
+  .calc-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--earth);
+    color: var(--cream);
+  }
+  .calc-sum-cell {
+    padding: 16px 18px;
+    border-right: 1px solid rgba(246, 242, 234, 0.1);
+  }
+  .calc-sum-cell:last-child { border-right: none; }
+  .calc-sum-cell small {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(246, 242, 234, 0.55);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .calc-sum-cell strong {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    font-weight: 400;
+    color: var(--gold-light);
+  }
+
+  .calc-footnote {
+    padding: 12px 24px;
+    background: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ── LOCATION + MONTHLY GENERATION CHART ── */
   .location-section {
-    background: #EDE8DE;
-    padding: 80px 64px;
+    background: var(--cream-deep);
+    padding: 96px 64px;
   }
 
   .location-inner {
     max-width: 1280px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 64px;
     align-items: center;
   }
 
   .location-facts {
-    margin-top: 40px;
+    margin-top: 32px;
     display: flex;
     flex-direction: column;
-    gap: 0;
   }
 
   .fact-row {
     display: flex;
     align-items: flex-start;
     gap: 20px;
-    padding: 18px 0;
-    border-bottom: 1px solid rgba(44,36,22,0.08);
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(29, 23, 14, 0.09);
   }
   .fact-row:last-child { border-bottom: none; }
 
   .fact-num {
     font-family: var(--font-serif);
     font-size: 32px;
-    font-weight: 300;
+    font-weight: 400;
     color: var(--gold);
     line-height: 1;
-    min-width: 80px;
+    min-width: 84px;
   }
 
   .fact-desc {
-    font-size: 16px;
+    font-size: 14.5px;
     font-weight: 300;
     color: var(--muted);
-    line-height: 1.5;
-    padding-top: 4px;
+    line-height: 1.55;
   }
-
   .fact-desc strong {
     display: block;
-    font-weight: 400;
+    font-weight: 600;
     color: var(--earth);
     margin-bottom: 2px;
+    font-size: 15px;
   }
+
+  .chart-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+  }
+  .chart-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .chart-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--earth);
+  }
+  .chart-sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .chart-legend {
+    display: flex;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  .month-bar { cursor: pointer; transition: opacity 0.2s; }
+  .month-bar:hover { opacity: 0.85; }
+
+  .month-readout {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .month-readout small {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+  }
+  .month-readout strong {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--earth);
+    font-weight: 500;
+  }
+
+  /* ── DECK BANNER ── */
+  .deck-banner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 72px 64px;
+  }
+  .deck-card {
+    background: linear-gradient(125deg, #231C12 0%, #342A1B 60%, #2B3A28 100%);
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 48px 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 36px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(232, 184, 75, 0.22);
+  }
+  .deck-card h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(30px, 3vw, 42px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .deck-card h3 em { font-style: italic; color: var(--gold-light); }
+  .deck-card p {
+    font-size: 15px;
+    color: rgba(246, 242, 234, 0.7);
+    max-width: 560px;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--earth);
+    padding: 15px 30px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
 
   /* ── CONTACT / CTA ── */
   .cta-section {
     background: var(--earth);
-    padding: 100px 64px;
+    padding: 96px 64px;
     text-align: center;
     position: relative;
     overflow: hidden;
   }
-
   .cta-section::before {
     content: '';
     position: absolute;
-    width: 600px;
-    height: 600px;
+    width: 620px;
+    height: 620px;
     border-radius: 50%;
-    border: 1px solid rgba(200,146,42,0.1);
+    border: 1px solid rgba(200, 146, 42, 0.1);
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    pointer-events: none;
   }
-  .cta-section::after {
-    content: '';
-    position: absolute;
-    width: 400px;
-    height: 400px;
-    border-radius: 50%;
-    border: 1px solid rgba(200,146,42,0.15);
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-
   .cta-inner {
     position: relative;
     z-index: 2;
     max-width: 640px;
     margin: 0 auto;
   }
-
-  .cta-section h2 {
-    color: var(--cream);
-    margin-bottom: 20px;
-  }
+  .cta-section h2 { color: var(--cream); margin-bottom: 16px; }
   .cta-section h2 em { color: var(--gold-light); }
-
   .cta-section p {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 300;
-    color: rgba(245,240,232,0.55);
-    margin-bottom: 48px;
+    color: rgba(246, 242, 234, 0.62);
+    margin-bottom: 40px;
     line-height: 1.7;
   }
 
   .contact-form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     text-align: left;
   }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
-  input, textarea, select {
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form select {
     width: 100%;
-    padding: 14px 18px;
-    background: rgba(245,240,232,0.06);
-    border: 1px solid rgba(245,240,232,0.12);
-    border-radius: 2px;
-    font-family: var(--font-serif);
-    font-size: 16px;
-    font-weight: 300;
+    padding: 13px 16px;
+    background: rgba(246, 242, 234, 0.06);
+    border: 1px solid rgba(246, 242, 234, 0.14);
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-size: 14px;
     color: var(--cream);
     outline: none;
     transition: border-color 0.2s;
   }
-  input::placeholder, textarea::placeholder { color: rgba(245,240,232,0.25); }
-  input:focus, textarea:focus { border-color: rgba(200,146,42,0.4); }
-
-  textarea { height: 120px; resize: none; }
-
-  select option { background: var(--earth); color: var(--cream); }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(246, 242, 234, 0.35); }
+  .contact-form input:focus,
+  .contact-form textarea:focus,
+  .contact-form select:focus { border-color: var(--gold-light); }
+  .contact-form textarea { height: 112px; resize: none; }
+  .contact-form select option { background: var(--earth); color: var(--cream); }
 
   .submit-btn {
     background: var(--gold);
     color: var(--earth);
     border: none;
-    padding: 16px 40px;
+    padding: 15px 36px;
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.15em;
     text-transform: uppercase;
+    font-weight: 500;
     cursor: pointer;
-    border-radius: 2px;
+    border-radius: 3px;
     transition: all 0.25s ease;
     align-self: flex-start;
   }
   .submit-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
 
+  .success-msg {
+    display: none;
+    background: rgba(61, 91, 57, 0.24);
+    border: 1px solid rgba(110, 148, 103, 0.45);
+    border-radius: 6px;
+    padding: 18px 22px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #C7E8C1;
+    text-align: center;
+  }
+
   /* ── FOOTER ── */
   footer {
-    background: #1A1208;
-    padding: 32px 64px;
+    background: #140F09;
+    padding: 30px 64px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
   }
-
-  footer .logo { font-size: 18px; }
-
+  footer .logo { font-size: 18px; color: rgba(246, 242, 234, 0.78); }
   .footer-note {
     font-family: var(--font-mono);
     font-size: 10px;
     letter-spacing: 0.1em;
-    color: rgba(245,240,232,0.2);
+    color: rgba(246, 242, 234, 0.35);
   }
 
   /* ── SCROLL ANIMATIONS ── */
   .fade-up {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
   }
   .fade-up.visible {
     opacity: 1;
@@ -728,210 +1437,364 @@
   }
 
   /* ── RESPONSIVE ── */
-  @media (max-width: 900px) {
-    nav { padding: 16px 24px; }
-    .nav-links { gap: 16px; }
-    .hero { grid-template-columns: 1fr; min-height: auto; }
-    .hero-right { height: 300px; }
-    .hero-left { padding: 120px 24px 48px; }
-    .stats-bar { grid-template-columns: 1fr 1fr; padding: 32px 24px; gap: 24px; }
+  @media (max-width: 980px) {
+    nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .menu-toggle { display: inline-flex; }
+    .hero { grid-template-columns: 1fr; padding: 98px 24px 56px; gap: 36px; min-height: auto; }
+    .stats-bar { grid-template-columns: 1fr 1fr; padding: 28px 24px; gap: 24px; }
+    .stat-item { border-right: none; padding: 0; }
     section { padding: 64px 24px; }
-    .about-grid, .opportunity-grid, .location-inner { grid-template-columns: 1fr; gap: 40px; }
+    .about-grid, .opportunity-grid, .location-inner { grid-template-columns: 1fr; gap: 36px; }
     .pillars-grid { grid-template-columns: 1fr; }
-    .patent-bar { flex-direction: column; padding: 32px 24px; gap: 16px; }
+    .patent-bar { flex-direction: column; align-items: flex-start; padding: 28px 24px; gap: 14px; }
     .location-section { padding: 64px 24px; }
+    .deck-banner { padding: 48px 24px; }
+    .deck-card { flex-direction: column; align-items: flex-start; padding: 32px 26px; }
     .cta-section { padding: 64px 24px; }
     .form-row { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
+    .calc-summary { grid-template-columns: 1fr; }
+    .calc-sum-cell { border-right: none; border-bottom: 1px solid rgba(246, 242, 234, 0.1); }
+    .calc-sum-cell:last-child { border-bottom: none; }
+    footer { flex-direction: column; text-align: center; padding: 24px; }
   }
 </style>
 </head>
 <body>
 
+<div class="scroll-progress" id="scroll-progress"></div>
+
 <!-- NAV -->
-<nav>
-  <div class="logo">Volt<span>erra</span></div>
+<nav id="main-nav">
+  <a href="#" class="logo"><span class="logo-dot"></span><span>Volt<span class="logo-accent">erra</span></span></a>
   <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#vision">Vision</a>
-    <a href="#opportunity">Opportunity</a>
-    <a href="#contact" class="nav-cta">Invest</a>
+    <a href="#about">Architecture</a>
+    <a href="#vision">Pillars</a>
+    <a href="#opportunity">Economics</a>
+    <a href="#location">Lethbridge</a>
+    <a href="deck.html" class="nav-deck">10-Page Deck</a>
+    <a href="#contact" class="nav-cta">Request NDA</a>
   </div>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>
+    </svg>
+  </button>
 </nav>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow">Southern Alberta, Canada</div>
-    <h1>Where the<br><em>land</em><br>generates<br>everything.</h1>
-    <p class="hero-sub">Volterra is building Canada's most integrated regenerative energy farm — combining solar, wind, and proprietary land-use technology on a single acre of Alberta's sunniest ground.</p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn-primary">Request Investor Deck</a>
-      <a href="#about" class="btn-secondary">Learn more</a>
-    </div>
-  </div>
-
-  <div class="hero-right">
-    <div class="hero-visual">
-      <div class="sun-ring"></div>
-      <div class="sun-ring"></div>
-      <div class="sun-ring"></div>
-      <div class="sun-ring"></div>
-
-      <!-- Solar panel silhouettes -->
-      <svg style="position:absolute;bottom:60px;left:0;right:0;width:100%;" viewBox="0 0 500 160" preserveAspectRatio="xMidYMax meet">
-        <!-- Ground -->
-        <rect x="0" y="130" width="500" height="30" fill="#2C2416" opacity="0.08"/>
-        <!-- Panel 1 -->
-        <polygon points="30,130 30,60 120,40 120,110" fill="#4A6741" opacity="0.25"/>
-        <polygon points="30,60 120,40 120,110 30,130" fill="#185FA5" opacity="0.35"/>
-        <line x1="30" y1="130" x2="75" y2="95" stroke="#2C2416" stroke-width="1.5" opacity="0.3"/>
-        <!-- Panel 2 -->
-        <polygon points="160,130 160,60 280,38 280,108" fill="#4A6741" opacity="0.25"/>
-        <polygon points="160,60 280,38 280,108 160,130" fill="#185FA5" opacity="0.35"/>
-        <line x1="160" y1="130" x2="220" y2="94" stroke="#2C2416" stroke-width="1.5" opacity="0.3"/>
-        <!-- Panel 3 -->
-        <polygon points="320,130 320,60 440,38 440,108" fill="#4A6741" opacity="0.25"/>
-        <polygon points="320,60 440,38 440,108 320,130" fill="#185FA5" opacity="0.35"/>
-        <line x1="320" y1="130" x2="380" y2="94" stroke="#2C2416" stroke-width="1.5" opacity="0.3"/>
-        <!-- Crops -->
-        <ellipse cx="85" cy="128" rx="18" ry="6" fill="#639922" opacity="0.5"/>
-        <ellipse cx="240" cy="127" rx="20" ry="6" fill="#639922" opacity="0.5"/>
-        <ellipse cx="400" cy="127" rx="18" ry="6" fill="#639922" opacity="0.5"/>
-        <!-- Wind turbine -->
-        <line x1="465" y1="130" x2="465" y2="30" stroke="#2C2416" stroke-width="1.5" opacity="0.25"/>
-        <ellipse cx="465" cy="30" rx="18" ry="4" fill="#2C2416" opacity="0.15" transform="rotate(-30 465 30)"/>
-        <ellipse cx="465" cy="30" rx="18" ry="4" fill="#2C2416" opacity="0.15" transform="rotate(90 465 30)"/>
-      </svg>
-
-      <div class="sun-core"></div>
-    </div>
-  </div>
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="#about">Architecture</a>
+  <a href="#vision">Pillars</a>
+  <a href="#opportunity">Economics</a>
+  <a href="#location">Lethbridge</a>
+  <a href="deck.html">View 10-Page Deck →</a>
+  <a href="#contact">Request NDA &amp; Model →</a>
 </div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Southern Alberta, Canada · 49.7°N</div>
+    <h1>Where the<br><em>land</em> generates<br>everything.</h1>
+    <p class="hero-sub">Volterra is building Canada's most integrated regenerative energy farm — combining elevated 550W bifacial solar, wind capture, and patent-pending land-use infrastructure on Alberta's sunniest ground.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Request NDA &amp; Model →</a>
+      <a href="deck.html" class="btn-outline">View 10-Page Deck</a>
+    </div>
+    <div class="hero-badges">
+      <span class="trust-pill"><span class="dot"></span>Patent Pending · CA &amp; US</span>
+      <span class="trust-pill"><span class="dot"></span>137.5 kW Micro-Gen Pilot</span>
+      <span class="trust-pill"><span class="dot"></span>30% Federal Clean Tech ITC</span>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SOLAR + WIND HERO SIMULATOR -->
+  <div class="sim-card" aria-label="Interactive Volterra Generation Simulator">
+    <div class="sim-header">
+      <div class="sim-title"><span class="live-dot"></span>0.5-Acre Pilot · Live Simulator</div>
+      <div class="season-tabs" role="tablist">
+        <button class="season-btn active" data-season="summer">Summer</button>
+        <button class="season-btn" data-season="equinox">Equinox</button>
+        <button class="season-btn" data-season="winter">Winter</button>
+      </div>
+    </div>
+
+    <div class="sim-stage" id="sim-stage">
+      <svg viewBox="0 0 560 290" preserveAspectRatio="xMidYMid meet" id="sim-svg">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" id="sky-top" stop-color="#1E2B3A"/>
+            <stop offset="100%" id="sky-bot" stop-color="#3C3222"/>
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF2B8" stop-opacity="1"/>
+            <stop offset="45%" stop-color="#E8B84B" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#C8922A" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="panelFace" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2563A8"/>
+            <stop offset="100%" stop-color="#143A66"/>
+          </linearGradient>
+        </defs>
+
+        <rect width="560" height="290" fill="url(#skyGrad)"/>
+
+        <!-- Sun arc path -->
+        <path d="M 40 205 Q 280 18 520 205" fill="none" stroke="rgba(232,184,75,0.22)" stroke-width="1" stroke-dasharray="4 5"/>
+
+        <!-- Dynamic Sun -->
+        <g id="sim-sun" transform="translate(280, 72)">
+          <circle r="44" fill="url(#sunGlow)"/>
+          <circle r="13" fill="#FFF4C2"/>
+        </g>
+
+        <!-- Wind lines -->
+        <g id="wind-streaks" stroke="rgba(246,242,234,0.28)" stroke-width="1.2" stroke-linecap="round">
+          <line x1="30" y1="88" x2="105" y2="88"/>
+          <line x1="390" y1="68" x2="485" y2="68"/>
+          <line x1="170" y1="115" x2="240" y2="115"/>
+        </g>
+
+        <!-- Distant prairie horizon -->
+        <path d="M0 220 Q140 208 280 218 T560 214 L560 290 L0 290 Z" fill="#232B1D"/>
+        <!-- Soil & subsurface strip -->
+        <rect x="0" y="246" width="560" height="44" fill="#17120B"/>
+        <line x1="0" y1="246" x2="560" y2="246" stroke="rgba(232,184,75,0.25)" stroke-width="1"/>
+
+        <!-- Subsurface proprietary indicators -->
+        <rect x="44" y="256" width="110" height="22" rx="3" fill="rgba(90,130,158,0.22)" stroke="rgba(90,130,158,0.5)" stroke-width="0.8"/>
+        <text x="99" y="270" font-family="DM Mono, monospace" font-size="8" fill="#A6CBE4" text-anchor="middle">WATER CISTERN</text>
+        <rect x="186" y="256" width="190" height="22" rx="3" fill="rgba(200,146,42,0.18)" stroke="rgba(232,184,75,0.45)" stroke-width="0.8"/>
+        <text x="281" y="270" font-family="DM Mono, monospace" font-size="8" fill="#E8B84B" text-anchor="middle">PATENT-PENDING SYSTEMS (NDA)</text>
+        <rect x="408" y="256" width="108" height="22" rx="3" fill="rgba(110,148,103,0.2)" stroke="rgba(110,148,103,0.45)" stroke-width="0.8"/>
+        <text x="462" y="270" font-family="DM Mono, monospace" font-size="8" fill="#A8D49E" text-anchor="middle">GRID TIE · AESO</text>
+
+        <!-- Crop canopy under elevated panels -->
+        <g fill="#5B8C4A" opacity="0.85">
+          <ellipse cx="95" cy="242" rx="34" ry="9"/>
+          <ellipse cx="185" cy="243" rx="38" ry="10"/>
+          <ellipse cx="275" cy="242" rx="36" ry="9"/>
+          <ellipse cx="365" cy="243" rx="34" ry="9"/>
+        </g>
+
+        <!-- Elevated Bifacial Solar Panels (3 arrays) -->
+        <g id="panel-group">
+          <!-- Support stilts -->
+          <line x1="92" y1="196" x2="92" y2="246" stroke="#8C7E6A" stroke-width="2.5"/>
+          <line x1="212" y1="196" x2="212" y2="246" stroke="#8C7E6A" stroke-width="2.5"/>
+          <line x1="332" y1="196" x2="332" y2="246" stroke="#8C7E6A" stroke-width="2.5"/>
+
+          <!-- Panel 1 -->
+          <polygon points="48,198 136,174 146,184 58,208" fill="url(#panelFace)" stroke="#7BB2E8" stroke-width="1"/>
+          <polygon id="glint-1" points="48,198 136,174 146,184 58,208" fill="#FFF2B8" opacity="0.18"/>
+          <!-- Panel 2 -->
+          <polygon points="168,198 256,174 266,184 178,208" fill="url(#panelFace)" stroke="#7BB2E8" stroke-width="1"/>
+          <polygon id="glint-2" points="168,198 256,174 266,184 178,208" fill="#FFF2B8" opacity="0.18"/>
+          <!-- Panel 3 -->
+          <polygon points="288,198 376,174 386,184 298,208" fill="url(#panelFace)" stroke="#7BB2E8" stroke-width="1"/>
+          <polygon id="glint-3" points="288,198 376,174 386,184 298,208" fill="#FFF2B8" opacity="0.18"/>
+        </g>
+
+        <!-- Wind capture turbine on right -->
+        <line x1="472" y1="120" x2="472" y2="246" stroke="#D8CEBC" stroke-width="3"/>
+        <g id="turbine-rotor" transform="translate(472, 120)">
+          <g id="turbine-blades">
+            <path d="M0,0 L-4,-42 Q0,-48 4,-42 Z" fill="#F6F2EA" opacity="0.9"/>
+            <path d="M0,0 L-4,-42 Q0,-48 4,-42 Z" fill="#F6F2EA" opacity="0.9" transform="rotate(120)"/>
+            <path d="M0,0 L-4,-42 Q0,-48 4,-42 Z" fill="#F6F2EA" opacity="0.9" transform="rotate(240)"/>
+          </g>
+          <circle r="4.5" fill="#E8B84B"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="sim-controls">
+      <div class="slider-row">
+        <span class="slider-label">Solar Hour</span>
+        <input type="range" min="5" max="21" step="0.5" value="13" class="volterra-range" id="time-slider" aria-label="Time of day">
+        <span class="slider-time" id="time-readout">13:00</span>
+      </div>
+      <div class="sim-metrics">
+        <div class="sim-metric">
+          <div class="sim-metric-val gold" id="sim-solar">114 kW</div>
+          <div class="sim-metric-lbl">Solar Array (137.5 kWp)</div>
+        </div>
+        <div class="sim-metric">
+          <div class="sim-metric-val" id="sim-wind">14 kW</div>
+          <div class="sim-metric-lbl">Wind Capture</div>
+        </div>
+        <div class="sim-metric">
+          <div class="sim-metric-val sage" id="sim-total">128 kW</div>
+          <div class="sim-metric-lbl">Combined Output</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
 
 <!-- STATS BAR -->
 <div class="stats-bar">
   <div class="stat-item">
-    <span class="stat-num">320+</span>
-    <span class="stat-label">Sunny days per year</span>
+    <span class="stat-num" data-count="320" data-suffix="+">320+</span>
+    <span class="stat-label">Sunny Days / Year</span>
+    <span class="stat-sub">1,330 kWh/kWp (NRCan Lethbridge)</span>
   </div>
   <div class="stat-item">
-    <span class="stat-num">6+</span>
-    <span class="stat-label">Revenue streams</span>
+    <span class="stat-num" data-count="6" data-suffix="+">6+</span>
+    <span class="stat-label">Revenue Streams</span>
+    <span class="stat-sub">2 public · 4 patent-pending (NDA)</span>
   </div>
   <div class="stat-item">
-    <span class="stat-num">25yr</span>
-    <span class="stat-label">Panel performance warranty</span>
+    <span class="stat-num" data-count="30" data-suffix="yr">30yr</span>
+    <span class="stat-label">Bifacial Panel Warranty</span>
+    <span class="stat-sub">550W elevated agrivoltaic modules</span>
   </div>
   <div class="stat-item">
-    <span class="stat-num">Patent<br style="line-height:0.5"> </span>
-    <span class="stat-label">Pending — proprietary system</span>
+    <span class="stat-num" data-count="30" data-suffix="%">30%</span>
+    <span class="stat-label">Federal Clean Tech ITC</span>
+    <span class="stat-sub">Refundable credit through 2033</span>
   </div>
 </div>
 
-<!-- ABOUT -->
+<!-- ARCHITECTURE / INTERACTIVE 3-LAYER CROSS-SECTION -->
 <section id="about">
-  <div class="section-tag fade-up">The Concept</div>
-  <h2 class="fade-up">Farming sunlight<br>and <em>wind</em>, simultaneously.</h2>
-  <p class="lead fade-up">Volterra integrates elevated solar panels with wind capture on a single parcel of Alberta farmland — producing clean energy while the land beneath remains fully productive.</p>
+  <div class="section-tag fade-up">The Architecture</div>
+  <h2 class="fade-up">Farming sunlight and <em>wind</em>,<br>across three vertical layers.</h2>
+  <p class="lead fade-up">Volterra transforms a single parcel of Southern Alberta farmland into a stacked energy and agricultural asset — capturing solar and wind above while preserving productive ground below.</p>
 
   <div class="about-grid">
     <div class="about-text fade-up">
-      <p>Southern Alberta's Lethbridge region is among the most solar-irradiated agricultural zones in Canada — with over 2,500 annual sun hours and sustained wind classified as the strongest in the country. Volterra is designed specifically for this geography.</p>
-      <p>Our elevated panel system allows full use of the land below while generating grid-connected electricity above. A proprietary water-capture and energy-recovery mechanism — currently patent pending — is integrated directly into the mounting infrastructure.</p>
-      <p>The result is a multi-income property that earns from energy, agriculture, carbon markets, and undisclosed additional streams — all from a single tract of owned land.</p>
+      <p>Southern Alberta's Lethbridge corridor is one of Canada's highest-irradiance agricultural zones — delivering an NRCan-verified <strong>1,330 kWh/kWp annually</strong> alongside Canada's strongest sustained wind belt. Volterra is engineered from first principles for this exact microclimate.</p>
+      <p>Our elevated <strong>550W bifacial panel arrays</strong> are mounted high enough for full agricultural clearance below while capturing rear-side albedo gain from crops and winter snowpack. A proprietary water-capture and energy-recovery mechanism — currently patent pending — is built directly into the structural mounting.</p>
+      <p>Click any layer on the cross-section to inspect how Volterra stacks disclosed energy generation with patent-pending subsurface infrastructure on a single owned parcel.</p>
     </div>
 
-    <div class="about-diagram fade-up">
-      <svg viewBox="0 0 420 360" width="100%" style="max-width:420px;">
-        <!-- Sky zone -->
-        <rect x="0" y="0" width="420" height="120" rx="8" fill="#E6F1FB" opacity="0.4"/>
-        <text x="16" y="20" font-family="DM Mono, monospace" font-size="9" fill="#6B8FA8" letter-spacing="2" text-transform="uppercase">SOLAR + WIND ZONE</text>
+    <div class="layer-explorer fade-up">
+      <div class="layer-tabs" role="tablist">
+        <button class="layer-tab active" data-layer="canopy">01 · Canopy</button>
+        <button class="layer-tab" data-layer="crop">02 · Crop Zone</button>
+        <button class="layer-tab" data-layer="subsurface">03 · Subsurface</button>
+      </div>
 
-        <!-- Panels -->
-        <polygon points="20,118 140,118 152,82 32,82" fill="#185FA5" opacity="0.75"/>
-        <polygon points="180,118 300,118 312,82 192,82" fill="#185FA5" opacity="0.75"/>
-        <line x1="20" y1="118" x2="80" y2="118" stroke="#444" stroke-width="1.5" opacity="0.4"/>
-        <line x1="80" y1="118" x2="80" y2="240" stroke="#444" stroke-width="1.5" opacity="0.4"/>
-        <line x1="180" y1="118" x2="240" y2="118" stroke="#444" stroke-width="1.5" opacity="0.4"/>
-        <line x1="240" y1="118" x2="240" y2="240" stroke="#444" stroke-width="1.5" opacity="0.4"/>
+      <div class="layer-diagram-wrap">
+        <svg viewBox="0 0 460 310" width="100%" id="layer-svg">
+          <!-- Layer 1: Canopy -->
+          <g class="svg-zone" data-layer="canopy" id="zone-canopy">
+            <rect x="0" y="0" width="460" height="106" rx="6" fill="#E9F2FA"/>
+            <text x="14" y="20" font-family="DM Mono, monospace" font-size="9" fill="#4A7496" letter-spacing="1.6">01 · SOLAR + WIND CANOPY</text>
+            <!-- Elevated panels -->
+            <polygon points="28,94 148,94 162,60 42,60" fill="#1C5A99"/>
+            <polygon points="184,94 304,94 318,60 198,60" fill="#1C5A99"/>
+            <line x1="94" y1="94" x2="94" y2="206" stroke="#5A5246" stroke-width="2"/>
+            <line x1="250" y1="94" x2="250" y2="206" stroke="#5A5246" stroke-width="2"/>
+            <!-- Wind capture -->
+            <line x1="398" y1="26" x2="398" y2="106" stroke="#2B2317" stroke-width="2.2" opacity="0.5"/>
+            <ellipse cx="398" cy="26" rx="22" ry="4.5" fill="#3D5B39" opacity="0.7" transform="rotate(-32 398 26)"/>
+            <ellipse cx="398" cy="26" rx="22" ry="4.5" fill="#3D5B39" opacity="0.7" transform="rotate(88 398 26)"/>
+            <circle cx="398" cy="26" r="4" fill="#C8922A"/>
+            <text x="424" y="30" font-family="DM Mono, monospace" font-size="8" fill="#3D5B39">WIND</text>
+          </g>
 
-        <!-- Wind turbine -->
-        <line x1="370" y1="20" x2="370" y2="120" stroke="#2C2416" stroke-width="2" opacity="0.3"/>
-        <ellipse cx="370" cy="20" rx="22" ry="5" fill="#4A6741" opacity="0.4" transform="rotate(-35 370 20)"/>
-        <ellipse cx="370" cy="20" rx="22" ry="5" fill="#4A6741" opacity="0.4" transform="rotate(85 370 20)"/>
-        <circle cx="370" cy="20" r="4" fill="#4A6741" opacity="0.6"/>
-        <text x="388" y="24" font-family="DM Mono, monospace" font-size="8" fill="#4A6741">wind</text>
+          <!-- Layer 2: Crop Zone -->
+          <g class="svg-zone dimmed" data-layer="crop" id="zone-crop">
+            <rect x="0" y="108" width="460" height="98" fill="#ECF4E5"/>
+            <text x="14" y="128" font-family="DM Mono, monospace" font-size="9" fill="#3D5B39" letter-spacing="1.6">02 · AGRIVOLTAIC CROP ZONE</text>
+            <!-- Water recovery line -->
+            <line x1="42" y1="108" x2="42" y2="206" stroke="#378ADD" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <circle cx="42" cy="156" r="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.6"/>
+            <text x="56" y="160" font-family="DM Mono, monospace" font-size="8" fill="#0F6E56">MICRO-RECOVERY</text>
+            <!-- Crops -->
+            <ellipse cx="145" cy="192" rx="34" ry="11" fill="#5B8C4A" opacity="0.75"/>
+            <ellipse cx="242" cy="190" rx="30" ry="10" fill="#4A7A3A" opacity="0.75"/>
+            <ellipse cx="340" cy="192" rx="34" ry="11" fill="#5B8C4A" opacity="0.75"/>
+          </g>
 
-        <!-- Crop zone -->
-        <rect x="0" y="120" width="420" height="120" rx="0" fill="#EAF3DE" opacity="0.4"/>
-        <text x="16" y="140" font-family="DM Mono, monospace" font-size="9" fill="#4A6741" letter-spacing="2">CROP ZONE</text>
-        <ellipse cx="110" cy="225" rx="30" ry="10" fill="#639922" opacity="0.5"/>
-        <ellipse cx="200" cy="220" rx="24" ry="9" fill="#639922" opacity="0.45"/>
-        <ellipse cx="290" cy="224" rx="28" ry="10" fill="#639922" opacity="0.5"/>
+          <!-- Layer 3: Subsurface -->
+          <g class="svg-zone dimmed" data-layer="subsurface" id="zone-subsurface">
+            <rect x="0" y="208" width="460" height="100" rx="6" fill="#E6E1D6"/>
+            <text x="14" y="228" font-family="DM Mono, monospace" font-size="9" fill="#5E5546" letter-spacing="1.6">03 · SUBSURFACE INFRASTRUCTURE (NDA)</text>
+            <rect x="20" y="242" width="96" height="50" rx="5" fill="#C9E0F5" stroke="#378ADD" stroke-width="1"/>
+            <text x="68" y="270" font-family="DM Mono, monospace" font-size="8" fill="#0C447C" text-anchor="middle">CISTERN</text>
 
-        <!-- Water pipe indicator -->
-        <line x1="30" y1="118" x2="30" y2="240" stroke="#378ADD" stroke-width="2.5" opacity="0.5" stroke-dasharray="4 3"/>
-        <circle cx="30" cy="175" r="7" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
-        <text x="42" y="179" font-family="DM Mono, monospace" font-size="7" fill="#0F6E56">micro-turbine</text>
+            <rect x="130" y="242" width="102" height="50" rx="5" fill="#E6E3FB" stroke="#534AB7" stroke-width="1"/>
+            <text x="181" y="264" font-family="DM Mono, monospace" font-size="8" fill="#3C3489" text-anchor="middle">PROPRIETARY</text>
+            <text x="181" y="276" font-family="DM Mono, monospace" font-size="8" fill="#3C3489" text-anchor="middle">SYSTEMS</text>
 
-        <!-- Underground zone -->
-        <rect x="0" y="240" width="420" height="120" rx="0" fill="#B4B2A9" opacity="0.2"/>
-        <text x="16" y="260" font-family="DM Mono, monospace" font-size="9" fill="#5F5E5A" letter-spacing="2">UNDERGROUND ZONE</text>
+            <rect x="246" y="242" width="96" height="50" rx="5" fill="#F8E7C8" stroke="#BA7517" stroke-width="1"/>
+            <text x="294" y="264" font-family="DM Mono, monospace" font-size="8" fill="#633806" text-anchor="middle">EDGE</text>
+            <text x="294" y="276" font-family="DM Mono, monospace" font-size="8" fill="#633806" text-anchor="middle">COMPUTE</text>
 
-        <!-- Underground blocks -->
-        <rect x="20" y="270" width="80" height="50" rx="5" fill="#B5D4F4" opacity="0.6" stroke="#378ADD" stroke-width="0.8"/>
-        <text x="60" y="292" font-family="DM Mono, monospace" font-size="7" fill="#0C447C" text-anchor="middle">cistern</text>
+            <rect x="356" y="242" width="84" height="50" rx="5" fill="#EFECE4" stroke="#8A7D6A" stroke-width="1"/>
+            <text x="398" y="264" font-family="DM Mono, monospace" font-size="8" fill="#453928" text-anchor="middle">+ NDA</text>
+            <text x="398" y="276" font-family="DM Mono, monospace" font-size="7.5" fill="#8A7D6A" text-anchor="middle">STREAMS</text>
+          </g>
+        </svg>
+      </div>
 
-        <rect x="120" y="270" width="90" height="50" rx="5" fill="#EEEDFE" opacity="0.6" stroke="#534AB7" stroke-width="0.8"/>
-        <text x="165" y="292" font-family="DM Mono, monospace" font-size="7" fill="#3C3489" text-anchor="middle">proprietary</text>
-        <text x="165" y="303" font-family="DM Mono, monospace" font-size="7" fill="#3C3489" text-anchor="middle">systems ↓</text>
-
-        <rect x="230" y="270" width="80" height="50" rx="5" fill="#FAEEDA" opacity="0.6" stroke="#BA7517" stroke-width="0.8"/>
-        <text x="270" y="292" font-family="DM Mono, monospace" font-size="7" fill="#633806" text-anchor="middle">edge</text>
-        <text x="270" y="303" font-family="DM Mono, monospace" font-size="7" fill="#633806" text-anchor="middle">compute</text>
-
-        <rect x="330" y="270" width="70" height="50" rx="5" fill="#F1EFE8" opacity="0.6" stroke="#888780" stroke-width="0.8"/>
-        <text x="365" y="287" font-family="DM Mono, monospace" font-size="7" fill="#444441" text-anchor="middle">+ more</text>
-        <text x="365" y="298" font-family="DM Mono, monospace" font-size="7" fill="#888780" text-anchor="middle">patent</text>
-        <text x="365" y="309" font-family="DM Mono, monospace" font-size="7" fill="#888780" text-anchor="middle">pending</text>
-
-        <!-- Dividers -->
-        <line x1="0" y1="120" x2="420" y2="120" stroke="#2C2416" stroke-width="0.5" opacity="0.15"/>
-        <line x1="0" y1="240" x2="420" y2="240" stroke="#2C2416" stroke-width="0.5" opacity="0.15" stroke-dasharray="6 4"/>
-      </svg>
+      <div class="layer-detail" id="layer-detail">
+        <div class="layer-detail-head">
+          <h4 id="ld-title">Solar + Wind Generation Canopy</h4>
+          <span class="layer-pill" id="ld-badge">Disclosed Pillar</span>
+        </div>
+        <p id="ld-desc">Elevated 550W bifacial photovoltaic modules angled at 42° south capture direct sunlight plus rear-side snow/crop albedo, paired with complementary wind capture engineered for Southern Alberta's year-round chinook winds.</p>
+        <div class="layer-specs" id="ld-specs">
+          <div class="layer-spec"><strong>550W Bifacial</strong><span>30-yr linear warranty</span></div>
+          <div class="layer-spec"><strong>1,330 kWh/kWp</strong><span>NRCan Lethbridge</span></div>
+          <div class="layer-spec"><strong>137.5 kW Pilot</strong><span>&lt;150 kW Micro-Gen</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- VISION / PILLARS -->
+<!-- PILLARS -->
 <div class="pillars-section" id="vision">
   <section>
     <div class="section-tag fade-up">What We're Building</div>
     <h2 class="fade-up">Two public pillars.<br><em>More beneath</em> the surface.</h2>
-    <p class="lead fade-up">Volterra's disclosed revenue model stands on solar and wind. Additional proprietary revenue streams are currently patent pending and will be revealed to verified investors under NDA.</p>
+    <p class="lead fade-up">Volterra's public model rests on solar and wind generation. Four additional proprietary revenue streams are patent pending and disclosed to verified investors under mutual NDA.</p>
 
-    <div class="pillars-grid" style="margin-top:60px;">
+    <div class="pillars-grid">
+      <div class="pillar fade-up">
+        <div class="pillar-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+          </svg>
+        </div>
+        <h3>Bifacial Solar Generation</h3>
+        <p>Elevated 550W bifacial panels angled at 42° south — optimized for Lethbridge's 49.7°N latitude. Our 0.5-acre founding pilot installs 250 modules (137.5 kW), intentionally sized below Alberta's 150 kW Small Micro-Generator threshold to capture retail-rate export credits (~195,000 kWh/yr), scaling to 275–357 kW per full acre.</p>
+        <div class="pillar-meta">
+          <span class="pillar-chip">550W Bifacial</span>
+          <span class="pillar-chip">~195 MWh / 0.5 ac</span>
+          <span class="pillar-chip">AESO Grid-Tied</span>
+        </div>
+      </div>
 
       <div class="pillar fade-up">
-        <span class="pillar-icon">☀️</span>
-        <h3>Solar energy generation</h3>
-        <p>Elevated 400W photovoltaic panels angled at 42° south — optimised for Lethbridge's latitude. Grid-connected via AESO agreement. 500–1,000 panels per acre generating 584,000–1,168,000 kWh annually. BC Hydro and Alberta grid compatible.</p>
+        <div class="pillar-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+          </svg>
+        </div>
+        <h3>Complementary Wind Capture</h3>
+        <p>Southern Alberta ranks #1 in Canada for sustained wind energy potential. Volterra integrates low-footprint wind capture alongside its elevated solar canopy — creating a counter-cyclical generation pair where winter and overnight chinook winds offset lower winter solar hours.</p>
+        <div class="pillar-meta">
+          <span class="pillar-chip">#1 Wind Belt in Canada</span>
+          <span class="pillar-chip">Winter Peak Offset</span>
+          <span class="pillar-chip">24/7 Yield Smoothing</span>
+        </div>
       </div>
 
-      <div class="pillar fade-up">
-        <span class="pillar-icon">💨</span>
-        <h3>Wind energy capture</h3>
-        <p>Southern Alberta is classified as the most wind-rich region in Canada. Volterra integrates bladeless wind capture technology designed to operate alongside solar — a year-round generation pair. Wind complements solar perfectly: strongest when sun is weakest.</p>
+      <div class="pillar pillar-featured fade-up">
+        <div class="pillar-badge">Patent Pending · NDA</div>
+        <div class="pillar-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          </svg>
+        </div>
+        <h3>Proprietary Integrated Systems</h3>
+        <p>Volterra has developed four additional revenue-generating systems integrated into the farm's physical infrastructure at every layer — above ground, within the mounting structure, and subsurface. Each system shares the same land and electrical backbone to generate independent income with minimal incremental CapEx. Full technical architecture and unit economics are disclosed to verified investors under mutual NDA.</p>
       </div>
-
-      <div class="pillar fade-up" style="grid-column: 1 / -1; background: rgba(200,146,42,0.04);">
-        <div class="pillar-badge">Patent Pending</div>
-        <span class="pillar-icon">🔒</span>
-        <h3>Proprietary integrated systems</h3>
-        <p>Volterra has developed a set of additional revenue-generating systems that are integrated into the farm's physical infrastructure at every layer — above ground, below ground, and within the mounting structure itself. These systems are currently patent pending. Full details are available to verified investors under a mutual NDA. What we can say: each system uses the same land, the same infrastructure, and generates independent income with minimal added cost.</p>
-      </div>
-
     </div>
   </section>
 </div>
@@ -945,130 +1808,227 @@
   <div class="patent-note">All proprietary systems, methodologies, and structural innovations are subject to active patent applications in Canada and the United States. Unauthorised reproduction or implementation constitutes infringement.</div>
 </div>
 
-<!-- OPPORTUNITY -->
+<!-- OPPORTUNITY & INTERACTIVE CALCULATOR -->
 <section id="opportunity">
-  <div class="section-tag fade-up">The Opportunity</div>
+  <div class="section-tag fade-up">Unit Economics</div>
   <h2 class="fade-up">Multiple income streams.<br><em>One</em> piece of land.</h2>
-  <p class="lead fade-up">A single Volterra installation generates revenue across disclosed and undisclosed verticals simultaneously — creating resilience no single-use solar farm can match.</p>
+  <p class="lead fade-up">Explore how Volterra scales from the 0.5-acre founding pilot to commercial acreage — stacking disclosed solar &amp; wind revenue with four NDA-protected verticals and Canadian clean-energy incentives.</p>
 
-  <div class="opportunity-grid" style="margin-top:64px;">
+  <div class="opportunity-grid">
     <div class="opp-text fade-up">
-      <p>Canada's federal Clean Technology Investment Tax Credit offers up to 30% back on qualifying solar installations through 2033. Alberta's Emissions Reduction Alberta grant program and On-Farm Solar rebates provide additional non-repayable capital. The University of Lethbridge has an active agricultural research partnership programme — a Volterra site qualifies as a living research lab, unlocking Mitacs co-funding.</p>
-      <p>Land in southern Alberta's agricultural belt currently sits at $60,000–$120,000 per acre. As solar and renewable demand accelerates, comparable land in energy corridors has appreciated 200–400% in comparable US markets over five years.</p>
-      <p>Volterra is seeking early-stage capital partners for its founding installation. Investors benefit from Alberta's 30% Investor Tax Credit on qualifying shares in addition to participation in revenue from all income streams.</p>
+      <p>Unlike single-use solar installations exposed to wholesale power price swings, Volterra pairs grid-connected generation with stacked land-use revenue on owned Southern Alberta acreage.</p>
+      <p>Lethbridge County farmland is the most valuable agricultural belt in Alberta — 2026 median sales sit at <strong>$22,709/acre</strong> (5-year median $15,000/ac, 334% above the provincial median), with serviced grid-adjacent 1–5 acre parcels trading between <strong>$50,000 and $95,000/acre</strong>. Owning the land provides hard-asset downside protection alongside recurring cash yield.</p>
+
+      <div class="incentive-list">
+        <div class="incentive-item">
+          <strong>30% Federal Clean Technology ITC (Through 2033)</strong>
+          <span>Refundable federal tax credit for taxable Canadian corporations on qualifying solar and storage capital equipment.</span>
+        </div>
+        <div class="incentive-item">
+          <strong>Accelerated CCA (Class 43.1 / 43.2) &amp; ERA Grants</strong>
+          <span>Accelerated clean-energy capital depreciation plus Emissions Reduction Alberta commercial efficiency grants (up to $250k).</span>
+        </div>
+        <div class="incentive-item">
+          <strong>Alberta Innovation Employment Grant &amp; U of Lethbridge</strong>
+          <span>Provincial R&amp;D grant eligibility for proprietary systems alongside Mitacs co-funded living-lab agrivoltaic research.</span>
+        </div>
+      </div>
     </div>
 
-    <div class="opp-financials fade-up">
-      <div class="fin-header">0.5-Acre Model — Year 1 Projections</div>
+    <!-- INTERACTIVE FINANCIAL MODEL -->
+    <div class="calc-card fade-up">
+      <div class="calc-header">
+        <div class="calc-header-top">
+          <span class="calc-title" id="calc-model-title">0.5-Acre Pilot — Year 1 Projections (CAD)</span>
+          <span class="grid-tier-badge" id="calc-grid-tier">Small Micro-Gen (&lt;150 kW)</span>
+        </div>
+        <div class="scale-pills" role="group" aria-label="Select site acreage">
+          <button class="scale-btn active" data-acres="0.5">0.5 ac Pilot</button>
+          <button class="scale-btn" data-acres="1">1.0 ac</button>
+          <button class="scale-btn" data-acres="2.5">2.5 ac</button>
+          <button class="scale-btn" data-acres="5">5.0 ac</button>
+        </div>
+      </div>
+
+      <div class="itc-toggle-row">
+        <label for="itc-toggle">
+          <input type="checkbox" id="itc-toggle" class="switch" checked>
+          Apply 30% Federal Clean Tech ITC + Est. Grants
+        </label>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--sage);font-weight:500;" id="itc-savings-label">-$185k offset</span>
+      </div>
+
+      <div class="calc-sub-metrics">
+        <div class="calc-sub-cell">
+          <small>Solar Capacity</small>
+          <strong id="calc-kw">137.5 kW (250 panels)</strong>
+        </div>
+        <div class="calc-sub-cell">
+          <small>Est. Annual Generation</small>
+          <strong id="calc-kwh">~195,000 kWh / yr</strong>
+        </div>
+      </div>
 
       <div class="fin-row">
         <span class="fin-label">Solar revenue (disclosed)</span>
-        <span class="fin-value">$22,000</span>
+        <span class="fin-value" id="calc-solar">$26,500</span>
       </div>
       <div class="fin-row">
         <span class="fin-label">Wind revenue (disclosed)</span>
-        <span class="fin-value">$8,000</span>
+        <span class="fin-value" id="calc-wind">$9,500</span>
+      </div>
+
+      <div class="hidden-row">
+        <div class="hidden-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Additional stream #1
+        </div>
+        <span class="nda-tag">NDA</span>
       </div>
       <div class="hidden-row">
-        <div class="hidden-label"><span class="lock-icon">🔒</span> Additional stream #1</div>
+        <div class="hidden-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Additional stream #2
+        </div>
+        <span class="nda-tag">NDA</span>
       </div>
       <div class="hidden-row">
-        <div class="hidden-label"><span class="lock-icon">🔒</span> Additional stream #2</div>
+        <div class="hidden-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Additional stream #3
+        </div>
+        <span class="nda-tag">NDA</span>
       </div>
       <div class="hidden-row">
-        <div class="hidden-label"><span class="lock-icon">🔒</span> Additional stream #3</div>
+        <div class="hidden-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Additional stream #4
+        </div>
+        <span class="nda-tag">NDA</span>
       </div>
-      <div class="hidden-row" style="border-bottom:1px solid var(--border);">
-        <div class="hidden-label"><span class="lock-icon">🔒</span> Additional stream #4</div>
+
+      <div class="rev-bar-wrap">
+        <div class="rev-bar-legend">
+          <span>Revenue Mix: <strong style="color:var(--earth)" id="mix-disclosed">38% Disclosed</strong></span>
+          <span><strong style="color:var(--sage)" id="mix-nda">62% Proprietary (NDA)</strong></span>
+        </div>
+        <div class="rev-bar-track">
+          <div class="rev-bar-solar" id="bar-solar" style="width:28%"></div>
+          <div class="rev-bar-wind" id="bar-wind" style="width:10%"></div>
+          <div class="rev-bar-nda" id="bar-nda" style="width:62%"></div>
+        </div>
       </div>
-      <div class="fin-row" style="background: rgba(74,103,65,0.06);">
-        <span class="fin-label" style="font-weight:400; color:var(--earth);">Total projected revenue</span>
-        <span class="fin-value highlight">$85,000+</span>
+
+      <div class="fin-row" style="background: rgba(61, 91, 57, 0.07);">
+        <span class="fin-label" style="font-weight:600; color:var(--earth);">Total projected Year 1 revenue</span>
+        <span class="fin-value highlight" id="calc-total-rev">$95,000+</span>
       </div>
-      <div class="fin-row">
-        <span class="fin-label">Capital required</span>
-        <span class="fin-value">$688k</span>
+
+      <div class="calc-summary">
+        <div class="calc-sum-cell">
+          <small>Gross CapEx</small>
+          <strong id="calc-gross">$640k</strong>
+        </div>
+        <div class="calc-sum-cell">
+          <small>Net CapEx (Post-ITC)</small>
+          <strong id="calc-net">$455k</strong>
+        </div>
+        <div class="calc-sum-cell">
+          <small>Net CapEx / Yr 1 Rev (Pre-OpEx)</small>
+          <strong id="calc-payback">~4.8 yrs</strong>
+        </div>
       </div>
-      <div class="fin-row">
-        <span class="fin-label">Available grants (est.)</span>
-        <span class="fin-value highlight">~$150k</span>
-      </div>
-      <div style="padding: 14px 28px; border-top: 1px solid var(--border);">
-        <p style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase;">Full financial model available to verified investors under NDA</p>
+
+      <div class="calc-footnote">
+        <span>Full financial model available to verified investors under NDA</span>
+        <a href="#contact" style="color:var(--gold);text-decoration:none;font-weight:500;">Request Access →</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- LOCATION -->
+<!-- LOCATION & MONTHLY GENERATION PROFILE -->
 <div class="location-section" id="location">
   <div class="location-inner">
     <div class="fade-up">
       <div class="section-tag">Why Here</div>
       <h2>Lethbridge,<br><em>Alberta.</em></h2>
-      <p style="font-size:18px;font-weight:300;color:var(--muted);line-height:1.7;margin-bottom:12px;">Not an accident. The most solar-irradiated agricultural county in Canada, with the strongest classified wind in the country. This is the best single acre of farmland to build a Volterra installation.</p>
+      <p style="font-size:16px;font-weight:300;color:var(--earth-text);line-height:1.75;margin-bottom:8px;">Canada's premier convergence of solar irradiance, sustained chinook wind, and high-output agricultural infrastructure.</p>
 
       <div class="location-facts">
         <div class="fact-row">
           <div class="fact-num">320+</div>
           <div class="fact-desc">
             <strong>Days of sunshine per year</strong>
-            More than Nice, France. More than Miami, Florida.
+            NRCan-verified 1,330 kWh/kWp fixed-tilt yield — outperforming Calgary (+3%) and ranking top-4 in Alberta.
           </div>
         </div>
         <div class="fact-row">
           <div class="fact-num">#1</div>
           <div class="fact-desc">
-            <strong>Windiest region in Canada</strong>
-            Southern Alberta consistently ranks first nationally for sustained wind energy potential.
+            <strong>Windiest corridor in Canada</strong>
+            Southern Alberta's chinook belt peaks in fall and winter — naturally balancing seasonal solar dips.
           </div>
         </div>
         <div class="fact-row">
-          <div class="fact-num">49.7°</div>
+          <div class="fact-num">49.7°N</div>
           <div class="fact-desc">
-            <strong>Latitude — optimal for solar</strong>
-            42° fixed panel tilt maximises year-round output. Adjustable mounts add +14% yield.
+            <strong>Optimal latitude &amp; snow albedo</strong>
+            42° south tilt maximizes annual capture; winter snow reflection boosts bifacial rear-side output by 10–15%.
           </div>
         </div>
         <div class="fact-row">
           <div class="fact-num">$1B+</div>
           <div class="fact-desc">
-            <strong>Lethbridge County annual GDP</strong>
-            Canada's most productive agricultural county — with established infrastructure and labour.
+            <strong>Lethbridge County annual ag GDP</strong>
+            Canada's most productive agricultural county, backed by University of Lethbridge research and irrigation infrastructure.
           </div>
         </div>
       </div>
     </div>
 
-    <div class="fade-up">
-      <!-- Simple map-like visual -->
-      <svg viewBox="0 0 380 380" width="100%" style="max-width:380px; display:block; margin: 0 auto;">
-        <rect x="0" y="0" width="380" height="380" rx="8" fill="#E8E3D8" opacity="0.5"/>
-        <!-- Canada outline simplified -->
-        <path d="M40,60 L340,60 L340,300 L250,300 L250,340 L130,340 L130,300 L40,300 Z" fill="#D3D1C7" opacity="0.5" stroke="#B4B2A9" stroke-width="0.5"/>
-        <!-- Alberta box -->
-        <rect x="120" y="80" width="100" height="180" rx="4" fill="#C0DD97" opacity="0.6" stroke="#639922" stroke-width="1"/>
-        <text x="170" y="105" font-family="DM Mono, monospace" font-size="9" fill="#3B6D11" text-anchor="middle" letter-spacing="1">ALBERTA</text>
-        <!-- Lethbridge dot -->
-        <circle cx="165" cy="230" r="10" fill="#C8922A" opacity="0.9"/>
-        <circle cx="165" cy="230" r="18" fill="#C8922A" opacity="0.15"/>
-        <circle cx="165" cy="230" r="26" fill="#C8922A" opacity="0.07"/>
-        <text x="190" y="225" font-family="DM Mono, monospace" font-size="8" fill="#2C2416" letter-spacing="1">LETHBRIDGE</text>
-        <text x="190" y="237" font-family="DM Mono, monospace" font-size="7" fill="#8A7D6A" letter-spacing="1">VOLTERRA SITE</text>
-        <!-- Sun rays from dot -->
-        <line x1="165" y1="204" x2="165" y2="196" stroke="#C8922A" stroke-width="1" opacity="0.4"/>
-        <line x1="179" y1="208" x2="185" y2="202" stroke="#C8922A" stroke-width="1" opacity="0.4"/>
-        <line x1="183" y1="222" x2="191" y2="222" stroke="#C8922A" stroke-width="1" opacity="0.4"/>
-        <line x1="151" y1="208" x2="145" y2="202" stroke="#C8922A" stroke-width="1" opacity="0.4"/>
-        <line x1="147" y1="222" x2="139" y2="222" stroke="#C8922A" stroke-width="1" opacity="0.4"/>
-        <!-- Calgary reference -->
-        <circle cx="165" cy="160" r="4" fill="#888780" opacity="0.6"/>
-        <text x="174" y="163" font-family="DM Mono, monospace" font-size="7" fill="#888780">Calgary</text>
-        <!-- US border -->
-        <line x1="120" y1="260" x2="220" y2="260" stroke="#E24B4A" stroke-width="0.5" opacity="0.3" stroke-dasharray="4 3"/>
-        <text x="170" y="275" font-family="DM Mono, monospace" font-size="7" fill="#E24B4A" opacity="0.5" text-anchor="middle" letter-spacing="1">US BORDER</text>
-      </svg>
+    <!-- INTERACTIVE 12-MONTH GENERATION CHART -->
+    <div class="chart-card fade-up">
+      <div class="chart-top">
+        <div>
+          <div class="chart-title">Seasonal Solar + Wind Synergy</div>
+          <div class="chart-sub">Lethbridge NRCan Solar (kWh/kWp) vs. Chinook Wind Index · Hover or click a month</div>
+        </div>
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background:var(--gold)"></span>Solar</span>
+          <span><span class="legend-dot" style="background:var(--sage)"></span>Wind Curve</span>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 500 220" width="100%" id="monthly-chart" role="img" aria-label="Monthly solar and wind generation chart for Lethbridge, Alberta"></svg>
+
+      <div class="month-readout" id="month-readout">
+        <div>
+          <small>Selected Month</small>
+          <strong id="mr-month">July (Peak Solar)</strong>
+        </div>
+        <div>
+          <small>NRCan Solar Yield</small>
+          <strong id="mr-solar">153 kWh / kWp</strong>
+        </div>
+        <div>
+          <small>Wind Complement</small>
+          <strong id="mr-wind">Moderate (62% idx)</strong>
+        </div>
+      </div>
     </div>
+  </div>
+</div>
+
+<!-- 10-PAGE DECK BANNER -->
+<div class="deck-banner fade-up">
+  <div class="deck-card">
+    <div>
+      <div class="section-tag" style="color:var(--gold-light);margin-bottom:10px;">Investor Overview</div>
+      <h3>Explore the <em>10-Page</em> Volterra Deck.</h3>
+      <p>Review the complete 2026 executive presentation — covering Lethbridge resource data, 3-layer system architecture, 0.5-acre pilot economics, policy incentives, and the 2026–2029 roadmap.</p>
+    </div>
+    <a href="deck.html" class="btn-gold">Open 10-Page Deck →</a>
   </div>
 </div>
 
@@ -1076,17 +2036,14 @@
 <div class="cta-section" id="contact">
   <div class="cta-inner">
     <div class="section-tag" style="justify-content:center; color:var(--gold-light);">
-      <span style="background:var(--gold-light); width:24px; height:1px; display:inline-block; margin-right:8px;"></span>
       Get Involved
     </div>
     <h2>Ready to be part of <em>something rooted</em>?</h2>
-    <p>We're seeking aligned early-stage investors and strategic partners. Submit your details and we'll be in touch with the confidential investor deck — including all proprietary revenue streams under NDA.</p>
+    <p>We're seeking aligned early-stage capital partners for our 0.5-acre founding installation. Submit your details to receive the confidential data room and full financial model under mutual NDA.</p>
 
     <form class="contact-form" id="investor-form"
           action="https://formspree.io/f/niku.rounak5@gmail.com"
           method="POST">
-
-      <!-- Routes submissions to niku.rounak5@gmail.com -->
       <input type="hidden" name="_subject" value="New Volterra Investor Request">
       <input type="hidden" name="_replyto" value="niku.rounak5@gmail.com">
 
@@ -1106,81 +2063,381 @@
         </select>
       </div>
       <textarea name="message" placeholder="Tell us briefly about your investment focus or how you'd like to be involved…"></textarea>
-      <button type="submit" class="submit-btn" id="submit-btn">Request Investor Deck →</button>
-
-      <!-- Success message (hidden until form submitted via JS) -->
-      <div id="success-msg" style="display:none; background:rgba(74,103,65,0.15); border:1px solid rgba(74,103,65,0.3); border-radius:4px; padding:16px 20px; font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(245,240,232,0.8);">
-        ✓ Received — we'll be in touch within 48 hours
-      </div>
+      <button type="submit" class="submit-btn" id="submit-btn">Request Confidential Model →</button>
     </form>
 
-    <p style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.1em; color:rgba(245,240,232,0.25); text-transform:uppercase; margin-top:24px; text-align:center;">All submissions treated with strict confidentiality · NDA provided upon request</p>
+    <div id="success-msg" class="success-msg">
+      ✓ Received — we'll be in touch within 48 hours with NDA &amp; data room details
+    </div>
+
+    <p style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.1em; color:rgba(246,242,234,0.3); text-transform:uppercase; margin-top:24px;">All submissions treated with strict confidentiality · Mutual NDA provided upon request</p>
   </div>
 </div>
 
 <!-- FOOTER -->
 <footer>
-  <div class="logo" style="color: rgba(245,240,232,0.7);">Volt<span style="color:var(--gold);">erra</span></div>
-  <div class="footer-note">© 2025 Volterra Energy Corp. · Lethbridge, Alberta, Canada · All proprietary systems patent pending</div>
+  <a href="#" class="logo"><span class="logo-dot"></span><span>Volt<span class="logo-accent">erra</span></span></a>
+  <div class="footer-note">© 2026 Volterra Energy Corp. · Lethbridge, Alberta, Canada · All proprietary systems patent pending</div>
 </footer>
 
 <script>
-// Scroll animations
+// ── SCROLL PROGRESS & NAV ──
+const nav = document.getElementById('main-nav');
+const progressBar = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 40);
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = docH > 0 ? `${(y / docH) * 100}%` : '0%';
+});
+
+// ── MOBILE DRAWER ──
+const menuToggle = document.getElementById('menu-toggle');
+const mobileDrawer = document.getElementById('mobile-drawer');
+menuToggle.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileDrawer.classList.remove('open')));
+
+// ── SCROLL REVEAL ──
 const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
+  entries.forEach((entry) => {
     if (entry.isIntersecting) {
-      setTimeout(() => {
-        entry.target.classList.add('visible');
-      }, i * 80);
+      entry.target.classList.add('visible');
       observer.unobserve(entry.target);
     }
   });
 }, { threshold: 0.1 });
-
 document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-// Form — Formspree async submission
+// ── HERO INTERACTIVE SOLAR + WIND SIMULATOR ──
+const seasonConfig = {
+  summer: { peakSolar: 126, sunrise: 5.5, sunset: 21.0, baseWind: 12, windVar: 6, skyTop: '#1A344D', skyBot: '#4D3C25' },
+  equinox: { peakSolar: 108, sunrise: 7.0, sunset: 19.5, baseWind: 19, windVar: 7, skyTop: '#213044', skyBot: '#4A3623' },
+  winter: { peakSolar: 74,  sunrise: 8.5, sunset: 16.5, baseWind: 28, windVar: 8, skyTop: '#182230', skyBot: '#332C28' }
+};
+let activeSeason = 'summer';
+let rotorAngle = 0;
+let rotorSpeed = 1.4;
+
+const timeSlider = document.getElementById('time-slider');
+const timeReadout = document.getElementById('time-readout');
+const simSun = document.getElementById('sim-sun');
+const simSolarEl = document.getElementById('sim-solar');
+const simWindEl = document.getElementById('sim-wind');
+const simTotalEl = document.getElementById('sim-total');
+const skyTopStop = document.getElementById('sky-top');
+const skyBotStop = document.getElementById('sky-bot');
+const glints = [document.getElementById('glint-1'), document.getElementById('glint-2'), document.getElementById('glint-3')];
+const turbineBlades = document.getElementById('turbine-blades');
+
+function updateSimulator() {
+  const hour = parseFloat(timeSlider.value);
+  const hh = Math.floor(hour).toString().padStart(2, '0');
+  const mm = hour % 1 === 0 ? '00' : '30';
+  timeReadout.textContent = `${hh}:${mm}`;
+
+  const cfg = seasonConfig[activeSeason];
+  const daySpan = cfg.sunset - cfg.sunrise;
+  const progress = Math.max(0, Math.min(1, (hour - cfg.sunrise) / daySpan));
+  const isDay = hour >= cfg.sunrise && hour <= cfg.sunset;
+
+  // Quadratic Bezier along sun arc M 40 205 Q 280 18 520 205
+  const t = isDay ? progress : (hour < cfg.sunrise ? 0 : 1);
+  const sx = (1 - t) * (1 - t) * 40 + 2 * (1 - t) * t * 280 + t * t * 520;
+  const sy = (1 - t) * (1 - t) * 205 + 2 * (1 - t) * t * 18 + t * t * 205;
+  simSun.setAttribute('transform', `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+  simSun.style.opacity = isDay ? '1' : '0.12';
+
+  const solarFactor = isDay ? Math.sin(Math.PI * progress) : 0;
+  const solarKw = Math.round(cfg.peakSolar * Math.pow(solarFactor, 0.85));
+  // Wind picks up slightly in late afternoon / evening chinooks
+  const windKw = Math.round(cfg.baseWind + cfg.windVar * (0.5 + 0.5 * Math.cos((hour - 18) * 0.35)));
+  const totalKw = solarKw + windKw;
+
+  simSolarEl.textContent = `${solarKw} kW`;
+  simWindEl.textContent = `${windKw} kW`;
+  simTotalEl.textContent = `${totalKw} kW`;
+
+  rotorSpeed = 0.7 + (windKw / 14);
+  glints.forEach(g => g.setAttribute('opacity', (0.04 + solarFactor * 0.28).toFixed(2)));
+
+  if (!isDay) {
+    skyTopStop.setAttribute('stop-color', '#0D131D');
+    skyBotStop.setAttribute('stop-color', '#1B1916');
+  } else {
+    skyTopStop.setAttribute('stop-color', cfg.skyTop);
+    skyBotStop.setAttribute('stop-color', cfg.skyBot);
+  }
+}
+
+function animateRotor() {
+  rotorAngle = (rotorAngle + rotorSpeed) % 360;
+  turbineBlades.setAttribute('transform', `rotate(${rotorAngle.toFixed(1)})`);
+  requestAnimationFrame(animateRotor);
+}
+
+document.querySelectorAll('.season-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeSeason = btn.dataset.season;
+    updateSimulator();
+  });
+});
+timeSlider.addEventListener('input', updateSimulator);
+updateSimulator();
+animateRotor();
+
+// ── 3-LAYER ARCHITECTURE EXPLORER ──
+const layerData = {
+  canopy: {
+    title: 'Solar + Wind Generation Canopy',
+    badge: 'Disclosed Pillar',
+    nda: false,
+    desc: 'Elevated 550W bifacial photovoltaic modules angled at 42° south capture direct sunlight plus rear-side snow and crop albedo, paired with complementary wind capture engineered for Southern Alberta\'s year-round chinook winds.',
+    specs: [
+      ['550W Bifacial', '30-yr linear warranty'],
+      ['1,330 kWh/kWp', 'NRCan Lethbridge'],
+      ['137.5 kW Pilot', '<150 kW Micro-Gen']
+    ]
+  },
+  crop: {
+    title: 'Agrivoltaic Crop & Water Recovery Zone',
+    badge: 'Dual Land Use',
+    nda: false,
+    desc: 'Elevated racking preserves full agricultural clearance beneath the panels. Partial canopy shading reduces summer evapotranspiration and soil heat stress while integrated mounting channels capture rainwater into micro-recovery infrastructure.',
+    specs: [
+      ['Full Clearance', 'Active crop production'],
+      ['-20% Water Loss', 'Canopy micro-climate'],
+      ['Patent Pending', 'Water-recovery mount']
+    ]
+  },
+  subsurface: {
+    title: 'Subsurface Proprietary Infrastructure',
+    badge: 'Patent Pending · NDA',
+    nda: true,
+    desc: 'Below grade, Volterra integrates cistern storage, edge compute compatibility, and four patent-pending revenue modules sharing the same land and electrical backbone. Complete engineering and financial breakdowns are shared under mutual NDA.',
+    specs: [
+      ['4 NDA Streams', 'High-margin verticals'],
+      ['Shared CapEx', 'One grid & land base'],
+      ['CA & US Filing', 'Active patent pending']
+    ]
+  }
+};
+
+function selectLayer(key) {
+  document.querySelectorAll('.layer-tab').forEach(t => t.classList.toggle('active', t.dataset.layer === key));
+  document.querySelectorAll('.svg-zone').forEach(z => z.classList.toggle('dimmed', z.dataset.layer !== key));
+  const d = layerData[key];
+  document.getElementById('ld-title').textContent = d.title;
+  const badge = document.getElementById('ld-badge');
+  badge.textContent = d.badge;
+  badge.classList.toggle('nda', d.nda);
+  document.getElementById('ld-desc').textContent = d.desc;
+  document.getElementById('ld-specs').innerHTML = d.specs
+    .map(([v, l]) => `<div class="layer-spec"><strong>${v}</strong><span>${l}</span></div>`)
+    .join('');
+}
+
+document.querySelectorAll('.layer-tab').forEach(tab => tab.addEventListener('click', () => selectLayer(tab.dataset.layer)));
+document.querySelectorAll('.svg-zone').forEach(zone => zone.addEventListener('click', () => selectLayer(zone.dataset.layer)));
+
+// ── INTERACTIVE ECONOMICS CALCULATOR ──
+const scaleModels = {
+  0.5: { label: '0.5-Acre Pilot', panels: 250, kw: 137.5, kwh: 195000, solar: 26500, wind: 9500, totalRev: 95000, gross: 640000, itcGrants: 185000, tier: 'Small Micro-Gen (<150 kW)' },
+  1:   { label: '1.0-Acre Site',  panels: 500, kw: 275,   kwh: 390000, solar: 51000, wind: 19000, totalRev: 188000, gross: 1180000, itcGrants: 350000, tier: 'Large Micro-Gen (150 kW–5 MW)' },
+  2.5: { label: '2.5-Acre Array', panels: 1250, kw: 687.5, kwh: 975000, solar: 124000, wind: 46000, totalRev: 465000, gross: 2750000, itcGrants: 825000, tier: 'Large Micro-Gen (150 kW–5 MW)' },
+  5:   { label: '5.0-Acre Farm',  panels: 2500, kw: 1375,  kwh: 1950000, solar: 245000, wind: 90000, totalRev: 920000, gross: 5200000, itcGrants: 1560000, tier: 'Commercial Scale (1.38 MW)' }
+};
+let activeAcres = 0.5;
+const itcToggle = document.getElementById('itc-toggle');
+
+function fmtCurrency(n) {
+  return '$' + n.toLocaleString('en-CA');
+}
+function fmtCompact(n) {
+  return n >= 1000000 ? '$' + (n / 1000000).toFixed(2) + 'M' : '$' + Math.round(n / 1000) + 'k';
+}
+
+function updateCalculator() {
+  const m = scaleModels[activeAcres];
+  const applyItc = itcToggle.checked;
+  const offset = applyItc ? m.itcGrants : 0;
+  const netCapex = m.gross - offset;
+  const payback = (netCapex / m.totalRev).toFixed(1);
+
+  document.getElementById('calc-model-title').textContent = `${m.label} — Year 1 Projections (CAD)`;
+  document.getElementById('calc-grid-tier').textContent = m.tier;
+  document.getElementById('itc-savings-label').textContent = applyItc ? `-${fmtCompact(offset)} offset` : '$0 (excluded)';
+  document.getElementById('calc-kw').textContent = `${m.kw.toLocaleString()} kW (${m.panels.toLocaleString()} panels)`;
+  document.getElementById('calc-kwh').textContent = `~${m.kwh.toLocaleString()} kWh / yr`;
+  document.getElementById('calc-solar').textContent = fmtCurrency(m.solar);
+  document.getElementById('calc-wind').textContent = fmtCurrency(m.wind);
+  document.getElementById('calc-total-rev').textContent = `${fmtCurrency(m.totalRev)}+`;
+  document.getElementById('calc-gross').textContent = fmtCompact(m.gross);
+  document.getElementById('calc-net').textContent = fmtCompact(netCapex);
+  document.getElementById('calc-payback').textContent = `~${payback} yrs`;
+
+  const solarPct = Math.round((m.solar / m.totalRev) * 100);
+  const windPct = Math.round((m.wind / m.totalRev) * 100);
+  const ndaPct = 100 - solarPct - windPct;
+  document.getElementById('bar-solar').style.width = `${solarPct}%`;
+  document.getElementById('bar-wind').style.width = `${windPct}%`;
+  document.getElementById('bar-nda').style.width = `${ndaPct}%`;
+  document.getElementById('mix-disclosed').textContent = `${solarPct + windPct}% Disclosed`;
+  document.getElementById('mix-nda').textContent = `${ndaPct}% Proprietary (NDA)`;
+}
+
+document.querySelectorAll('.scale-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeAcres = parseFloat(btn.dataset.acres);
+    updateCalculator();
+  });
+});
+itcToggle.addEventListener('change', updateCalculator);
+updateCalculator();
+
+// ── INTERACTIVE 12-MONTH LETHBRIDGE CHART ──
+const monthlyData = [
+  { m: 'Jan', full: 'January',   solar: 82,  wind: 94, note: 'Peak Chinook Wind' },
+  { m: 'Feb', full: 'February',  solar: 95,  wind: 88, note: 'Strong Wind + Snow Albedo' },
+  { m: 'Mar', full: 'March',     solar: 122, wind: 85, note: 'Balanced Dual Yield' },
+  { m: 'Apr', full: 'April',     solar: 128, wind: 82, note: 'High Spring Output' },
+  { m: 'May', full: 'May',       solar: 135, wind: 76, note: 'Crop Growth + High Solar' },
+  { m: 'Jun', full: 'June',      solar: 138, wind: 68, note: 'Long Daylight Hours' },
+  { m: 'Jul', full: 'July',      solar: 153, wind: 62, note: 'Peak Solar Month' },
+  { m: 'Aug', full: 'August',    solar: 136, wind: 64, note: 'Peak Canopy Cooling' },
+  { m: 'Sep', full: 'September', solar: 118, wind: 75, note: 'Balanced Harvest Yield' },
+  { m: 'Oct', full: 'October',   solar: 102, wind: 86, note: 'Autumn Wind Ramp' },
+  { m: 'Nov', full: 'November',  solar: 72,  wind: 96, note: 'Strong Chinook Wind' },
+  { m: 'Dec', full: 'December',  solar: 59,  wind: 100, note: 'Max Wind Offset' }
+];
+
+const chartSvg = document.getElementById('monthly-chart');
+let selectedMonthIdx = 6;
+
+function initMonthlyChart() {
+  const W = 500, H = 220, padL = 32, padB = 28, padT = 18;
+  const plotW = W - padL - 12;
+  const plotH = H - padB - padT;
+  const step = plotW / 12;
+  const maxSolar = 165;
+
+  let html = '';
+  [0, 50, 100, 150].forEach(val => {
+    const y = padT + plotH - (val / maxSolar) * plotH;
+    html += `<line x1="${padL}" y1="${y}" x2="${W - 10}" y2="${y}" stroke="rgba(29,23,14,0.08)" stroke-width="1"/>`;
+    html += `<text x="${padL - 6}" y="${y + 3}" font-family="DM Mono, monospace" font-size="8.5" fill="#7C705E" text-anchor="end">${val}</text>`;
+  });
+
+  const windPts = [];
+  monthlyData.forEach((d, i) => {
+    const cx = padL + i * step + step / 2;
+    const barW = step * 0.56;
+    const barH = (d.solar / maxSolar) * plotH;
+    const bx = cx - barW / 2;
+    const by = padT + plotH - barH;
+
+    html += `<rect class="month-bar month-bar-rect" data-idx="${i}" tabindex="0" role="button" aria-pressed="false" aria-label="${d.full}: ${d.solar} kWh/kWp solar, ${d.wind}% chinook wind" x="${bx}" y="${by}" width="${barW}" height="${barH}" rx="3" fill="#E2C07A"/>`;
+    html += `<text class="month-label" data-idx="${i}" x="${cx}" y="${H - 10}" font-family="DM Mono, monospace" font-size="9" fill="#7C705E" font-weight="400" text-anchor="middle">${d.m}</text>`;
+
+    const wy = padT + plotH - (d.wind / 110) * plotH;
+    windPts.push(`${cx.toFixed(1)},${wy.toFixed(1)}`);
+  });
+
+  html += `<polyline points="${windPts.join(' ')}" fill="none" stroke="#3D5B39" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  monthlyData.forEach((d, i) => {
+    const cx = padL + i * step + step / 2;
+    const wy = padT + plotH - (d.wind / 110) * plotH;
+    html += `<circle class="month-bar month-dot" data-idx="${i}" cx="${cx}" cy="${wy}" r="3.2" fill="#FBF9F4" stroke="#3D5B39" stroke-width="1.8"/>`;
+  });
+
+  chartSvg.innerHTML = html;
+
+  chartSvg.querySelectorAll('.month-bar').forEach(el => {
+    const idx = parseInt(el.dataset.idx, 10);
+    el.addEventListener('mouseenter', () => selectMonth(idx));
+    el.addEventListener('click', () => selectMonth(idx));
+  });
+  chartSvg.querySelectorAll('.month-bar-rect').forEach(el => {
+    const idx = parseInt(el.dataset.idx, 10);
+    el.addEventListener('focus', () => selectMonth(idx));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectMonth(idx);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const next = (idx + 1) % monthlyData.length;
+        selectMonth(next);
+        chartSvg.querySelector(`.month-bar-rect[data-idx="${next}"]`)?.focus();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prev = (idx - 1 + monthlyData.length) % monthlyData.length;
+        selectMonth(prev);
+        chartSvg.querySelector(`.month-bar-rect[data-idx="${prev}"]`)?.focus();
+      }
+    });
+  });
+
+  selectMonth(6);
+}
+
+function selectMonth(idx) {
+  selectedMonthIdx = idx;
+  chartSvg.querySelectorAll('.month-bar-rect').forEach((el, i) => {
+    const isSel = i === idx;
+    el.setAttribute('fill', isSel ? '#C8922A' : '#E2C07A');
+    el.setAttribute('aria-pressed', String(isSel));
+  });
+  chartSvg.querySelectorAll('.month-label').forEach((el, i) => {
+    const isSel = i === idx;
+    el.setAttribute('fill', isSel ? '#1D170E' : '#7C705E');
+    el.setAttribute('font-weight', isSel ? '500' : '400');
+  });
+  chartSvg.querySelectorAll('.month-dot').forEach((el, i) => {
+    const isSel = i === idx;
+    el.setAttribute('r', isSel ? '5' : '3.2');
+    el.setAttribute('fill', isSel ? '#3D5B39' : '#FBF9F4');
+  });
+
+  const sel = monthlyData[idx];
+  document.getElementById('mr-month').textContent = `${sel.full} · ${sel.note}`;
+  document.getElementById('mr-solar').textContent = `${sel.solar} kWh / kWp`;
+  document.getElementById('mr-wind').textContent = `${sel.wind}% Chinook Index`;
+}
+initMonthlyChart();
+
+// ── FORM SUBMISSION ──
 const form = document.getElementById('investor-form');
-const btn = document.getElementById('submit-btn');
+const submitBtn = document.getElementById('submit-btn');
 const successMsg = document.getElementById('success-msg');
 
 if (form) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-
-    btn.textContent = 'Sending…';
-    btn.disabled = true;
-
+    submitBtn.textContent = 'Sending…';
+    submitBtn.disabled = true;
     try {
       const response = await fetch(form.action, {
         method: 'POST',
         body: new FormData(form),
         headers: { 'Accept': 'application/json' }
       });
-
       if (response.ok) {
         form.style.display = 'none';
         successMsg.style.display = 'block';
       } else {
-        btn.textContent = 'Something went wrong — try again';
-        btn.disabled = false;
+        submitBtn.textContent = 'Something went wrong — try again';
+        submitBtn.disabled = false;
       }
     } catch {
-      btn.textContent = 'Network error — please try again';
-      btn.disabled = false;
+      submitBtn.textContent = 'Network error — please try again';
+      submitBtn.disabled = false;
     }
   });
 }
-
-// Nav scroll effect
-window.addEventListener('scroll', () => {
-  const nav = document.querySelector('nav');
-  if (window.scrollY > 50) {
-    nav.style.boxShadow = '0 1px 0 rgba(44,36,22,0.08)';
-  } else {
-    nav.style.boxShadow = 'none';
-  }
-});
 </script>
 </body>
 </html>
