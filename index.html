@@ -2310,7 +2310,7 @@ const monthlyData = [
 ];
 
 const chartSvg = document.getElementById('monthly-chart');
-function renderMonthlyChart(selectedIdx = 6) {
+function renderMonthlyChart(selectedIdx = 6, focusIdx = null) {
   const W = 500, H = 220, padL = 32, padB = 28, padT = 18;
   const plotW = W - padL - 12;
   const plotH = H - padB - padT;
@@ -2335,7 +2335,7 @@ function renderMonthlyChart(selectedIdx = 6) {
     const by = padT + plotH - barH;
     const isSel = i === selectedIdx;
 
-    html += `<rect class="month-bar" data-idx="${i}" x="${bx}" y="${by}" width="${barW}" height="${barH}" rx="3" fill="${isSel ? '#C8922A' : '#E2C07A'}"/>`;
+    html += `<rect class="month-bar month-bar-rect" data-idx="${i}" tabindex="0" role="button" aria-pressed="${isSel}" aria-label="${d.full}: ${d.solar} kWh/kWp solar, ${d.wind}% chinook wind" x="${bx}" y="${by}" width="${barW}" height="${barH}" rx="3" fill="${isSel ? '#C8922A' : '#E2C07A'}"/>`;
     html += `<text x="${cx}" y="${H - 10}" font-family="DM Mono, monospace" font-size="9" fill="${isSel ? '#1D170E' : '#7C705E'}" font-weight="${isSel ? '500' : '400'}" text-anchor="middle">${d.m}</text>`;
 
     const wy = padT + plotH - (d.wind / 110) * plotH;
@@ -2352,9 +2352,35 @@ function renderMonthlyChart(selectedIdx = 6) {
 
   chartSvg.innerHTML = html;
   chartSvg.querySelectorAll('.month-bar').forEach(el => {
-    el.addEventListener('mouseenter', () => renderMonthlyChart(parseInt(el.dataset.idx, 10)));
-    el.addEventListener('click', () => renderMonthlyChart(parseInt(el.dataset.idx, 10)));
+    const idx = parseInt(el.dataset.idx, 10);
+    el.addEventListener('mouseenter', () => renderMonthlyChart(idx));
+    el.addEventListener('click', () => renderMonthlyChart(idx));
   });
+  chartSvg.querySelectorAll('.month-bar-rect').forEach(el => {
+    const idx = parseInt(el.dataset.idx, 10);
+    el.addEventListener('focus', () => {
+      if (idx !== selectedIdx) renderMonthlyChart(idx, idx);
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        renderMonthlyChart(idx, idx);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const next = (idx + 1) % monthlyData.length;
+        renderMonthlyChart(next, next);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prev = (idx - 1 + monthlyData.length) % monthlyData.length;
+        renderMonthlyChart(prev, prev);
+      }
+    });
+  });
+
+  if (focusIdx !== null) {
+    const target = chartSvg.querySelector(`.month-bar-rect[data-idx="${focusIdx}"]`);
+    if (target) target.focus();
+  }
 
   const sel = monthlyData[selectedIdx];
   document.getElementById('mr-month').textContent = `${sel.full} · ${sel.note}`;
