@@ -368,7 +368,8 @@
     .deck-toolbar { padding: 0 8px; height: 48px; }
     .tb-brand { font-size: 14px; letter-spacing: 0.1em; }
     .tb-right { gap: 4px; }
-    .tb-btn { padding: 5px 6px; font-size: 8.5px; letter-spacing: 0.04em; }
+    .tb-btn { padding: 5px 7px; font-size: 9px; letter-spacing: 0.04em; }
+    .tb-long { display: none; }
   }
 
   /* ── PRINT / PDF EXPORT (EXACT 10-PAGE 16:9 LANDSCAPE) ── */
@@ -420,8 +421,8 @@
   </div>
   <div class="tb-right">
     <button class="tb-btn" id="toggle-view-btn">Grid View</button>
-    <button class="tb-btn primary" onclick="window.print()">Print / Save PDF</button>
-    <a href="index.html" class="tb-btn">← Back to Site</a>
+    <button class="tb-btn primary" onclick="window.print()"><span class="tb-long">Print / Save </span>PDF</button>
+    <a href="index.html" class="tb-btn">← <span class="tb-long">Back to </span>Site</a>
   </div>
 </div>
 
