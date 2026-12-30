@@ -903,17 +903,28 @@ function syncGridActiveSlide() {
   gridScrollTick = false;
   if (document.body.classList.contains('present-mode')) return;
   const vh = window.innerHeight;
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
   let bestIdx = current;
-  let bestVisible = -1;
-  slides.forEach((s, i) => {
-    const r = s.getBoundingClientRect();
-    const visible = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
-    if (visible > bestVisible) {
-      bestVisible = visible;
-      bestIdx = i;
-    }
-  });
-  if (bestVisible > 0 && bestIdx !== current) setActiveIndicators(bestIdx);
+  if (window.scrollY <= 2) {
+    bestIdx = 0;
+  } else if (maxScroll > 0 && window.scrollY >= maxScroll - 2) {
+    bestIdx = slides.length - 1;
+  } else {
+    let bestVisible = -1;
+    let bestDist = Infinity;
+    slides.forEach((s, i) => {
+      const r = s.getBoundingClientRect();
+      const visible = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+      const dist = Math.abs((r.top + r.bottom) / 2 - vh / 2);
+      if (visible > bestVisible || (visible === bestVisible && dist < bestDist)) {
+        bestVisible = visible;
+        bestDist = dist;
+        bestIdx = i;
+      }
+    });
+    if (bestVisible <= 0) return;
+  }
+  if (bestIdx !== current) setActiveIndicators(bestIdx);
 }
 function onGridViewportChange() {
   if (document.body.classList.contains('present-mode') || gridScrollTick) return;
