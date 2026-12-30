@@ -881,7 +881,9 @@ function setActiveIndicators(idx) {
 
 function goToSlide(idx) {
   setActiveIndicators(idx);
-  if (!document.body.classList.contains('present-mode')) {
+  if (document.body.classList.contains('present-mode')) {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  } else {
     slides[current].scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 }
