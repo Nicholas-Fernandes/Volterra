@@ -396,7 +396,8 @@
 
   .sim-stage {
     position: relative;
-    height: 290px;
+    aspect-ratio: 560 / 290;
+    width: 100%;
     overflow: hidden;
     transition: background 0.5s ease;
   }
@@ -1519,7 +1520,7 @@
     </div>
 
     <div class="sim-stage" id="sim-stage">
-      <svg viewBox="0 0 560 290" preserveAspectRatio="xMidYMid slice" id="sim-svg">
+      <svg viewBox="0 0 560 290" preserveAspectRatio="xMidYMid meet" id="sim-svg">
         <defs>
           <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" id="sky-top" stop-color="#1E2B3A"/>
@@ -2314,7 +2315,9 @@ const monthlyData = [
 ];
 
 const chartSvg = document.getElementById('monthly-chart');
-function renderMonthlyChart(selectedIdx = 6, focusIdx = null) {
+let selectedMonthIdx = 6;
+
+function initMonthlyChart() {
   const W = 500, H = 220, padL = 32, padB = 28, padT = 18;
   const plotW = W - padL - 12;
   const plotH = H - padB - padT;
@@ -2322,14 +2325,12 @@ function renderMonthlyChart(selectedIdx = 6, focusIdx = null) {
   const maxSolar = 165;
 
   let html = '';
-  // Horizontal grid lines
   [0, 50, 100, 150].forEach(val => {
     const y = padT + plotH - (val / maxSolar) * plotH;
     html += `<line x1="${padL}" y1="${y}" x2="${W - 10}" y2="${y}" stroke="rgba(29,23,14,0.08)" stroke-width="1"/>`;
     html += `<text x="${padL - 6}" y="${y + 3}" font-family="DM Mono, monospace" font-size="8.5" fill="#7C705E" text-anchor="end">${val}</text>`;
   });
 
-  // Bars + wind polyline points
   const windPts = [];
   monthlyData.forEach((d, i) => {
     const cx = padL + i * step + step / 2;
@@ -2337,10 +2338,9 @@ function renderMonthlyChart(selectedIdx = 6, focusIdx = null) {
     const barH = (d.solar / maxSolar) * plotH;
     const bx = cx - barW / 2;
     const by = padT + plotH - barH;
-    const isSel = i === selectedIdx;
 
-    html += `<rect class="month-bar month-bar-rect" data-idx="${i}" tabindex="0" role="button" aria-pressed="${isSel}" aria-label="${d.full}: ${d.solar} kWh/kWp solar, ${d.wind}% chinook wind" x="${bx}" y="${by}" width="${barW}" height="${barH}" rx="3" fill="${isSel ? '#C8922A' : '#E2C07A'}"/>`;
-    html += `<text x="${cx}" y="${H - 10}" font-family="DM Mono, monospace" font-size="9" fill="${isSel ? '#1D170E' : '#7C705E'}" font-weight="${isSel ? '500' : '400'}" text-anchor="middle">${d.m}</text>`;
+    html += `<rect class="month-bar month-bar-rect" data-idx="${i}" tabindex="0" role="button" aria-pressed="false" aria-label="${d.full}: ${d.solar} kWh/kWp solar, ${d.wind}% chinook wind" x="${bx}" y="${by}" width="${barW}" height="${barH}" rx="3" fill="#E2C07A"/>`;
+    html += `<text class="month-label" data-idx="${i}" x="${cx}" y="${H - 10}" font-family="DM Mono, monospace" font-size="9" fill="#7C705E" font-weight="400" text-anchor="middle">${d.m}</text>`;
 
     const wy = padT + plotH - (d.wind / 110) * plotH;
     windPts.push(`${cx.toFixed(1)},${wy.toFixed(1)}`);
@@ -2350,48 +2350,64 @@ function renderMonthlyChart(selectedIdx = 6, focusIdx = null) {
   monthlyData.forEach((d, i) => {
     const cx = padL + i * step + step / 2;
     const wy = padT + plotH - (d.wind / 110) * plotH;
-    const isSel = i === selectedIdx;
-    html += `<circle class="month-bar" data-idx="${i}" cx="${cx}" cy="${wy}" r="${isSel ? 5 : 3.2}" fill="${isSel ? '#3D5B39' : '#FBF9F4'}" stroke="#3D5B39" stroke-width="1.8"/>`;
+    html += `<circle class="month-bar month-dot" data-idx="${i}" cx="${cx}" cy="${wy}" r="3.2" fill="#FBF9F4" stroke="#3D5B39" stroke-width="1.8"/>`;
   });
 
   chartSvg.innerHTML = html;
+
   chartSvg.querySelectorAll('.month-bar').forEach(el => {
     const idx = parseInt(el.dataset.idx, 10);
-    el.addEventListener('mouseenter', () => renderMonthlyChart(idx));
-    el.addEventListener('click', () => renderMonthlyChart(idx));
+    el.addEventListener('mouseenter', () => selectMonth(idx));
+    el.addEventListener('click', () => selectMonth(idx));
   });
   chartSvg.querySelectorAll('.month-bar-rect').forEach(el => {
     const idx = parseInt(el.dataset.idx, 10);
-    el.addEventListener('focus', () => {
-      if (idx !== selectedIdx) renderMonthlyChart(idx, idx);
-    });
+    el.addEventListener('focus', () => selectMonth(idx));
     el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        renderMonthlyChart(idx, idx);
+        selectMonth(idx);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         const next = (idx + 1) % monthlyData.length;
-        renderMonthlyChart(next, next);
+        selectMonth(next);
+        chartSvg.querySelector(`.month-bar-rect[data-idx="${next}"]`)?.focus();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         const prev = (idx - 1 + monthlyData.length) % monthlyData.length;
-        renderMonthlyChart(prev, prev);
+        selectMonth(prev);
+        chartSvg.querySelector(`.month-bar-rect[data-idx="${prev}"]`)?.focus();
       }
     });
   });
 
-  if (focusIdx !== null) {
-    const target = chartSvg.querySelector(`.month-bar-rect[data-idx="${focusIdx}"]`);
-    if (target) target.focus();
-  }
+  selectMonth(6);
+}
 
-  const sel = monthlyData[selectedIdx];
+function selectMonth(idx) {
+  selectedMonthIdx = idx;
+  chartSvg.querySelectorAll('.month-bar-rect').forEach((el, i) => {
+    const isSel = i === idx;
+    el.setAttribute('fill', isSel ? '#C8922A' : '#E2C07A');
+    el.setAttribute('aria-pressed', String(isSel));
+  });
+  chartSvg.querySelectorAll('.month-label').forEach((el, i) => {
+    const isSel = i === idx;
+    el.setAttribute('fill', isSel ? '#1D170E' : '#7C705E');
+    el.setAttribute('font-weight', isSel ? '500' : '400');
+  });
+  chartSvg.querySelectorAll('.month-dot').forEach((el, i) => {
+    const isSel = i === idx;
+    el.setAttribute('r', isSel ? '5' : '3.2');
+    el.setAttribute('fill', isSel ? '#3D5B39' : '#FBF9F4');
+  });
+
+  const sel = monthlyData[idx];
   document.getElementById('mr-month').textContent = `${sel.full} · ${sel.note}`;
   document.getElementById('mr-solar').textContent = `${sel.solar} kWh / kWp`;
   document.getElementById('mr-wind').textContent = `${sel.wind}% Chinook Index`;
 }
-renderMonthlyChart(6);
+initMonthlyChart();
 
 // ── FORM SUBMISSION ──
 const form = document.getElementById('investor-form');
