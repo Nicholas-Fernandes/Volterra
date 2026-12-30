@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volterra — 2026 Investor Overview (10-Page Deck)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F6F2EA;
+    --cream-deep: #ECE6DA;
+    --paper: #FBF9F4;
+    --earth: #1D170E;
+    --earth-soft: #2A2216;
+    --earth-text: #453928;
+    --gold: #C8922A;
+    --gold-light: #E8B84B;
+    --sage: #3D5B39;
+    --sage-light: #7DA875;
+    --sky: #5A829E;
+    --muted: #7C705E;
+    --border: rgba(29, 23, 14, 0.12);
+    --border-light: rgba(246, 242, 234, 0.14);
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  body {
+    background: #14100A;
+    color: var(--earth);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 72px 24px 88px;
+  }
+
+  /* ── TOP DECK CONTROLS (hidden in print) ── */
+  .deck-toolbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 54px;
+    background: rgba(20, 16, 10, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(246, 242, 234, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 28px;
+    z-index: 100;
+    color: var(--cream);
+  }
+  .tb-left, .tb-right { display: flex; align-items: center; gap: 14px; }
+  .tb-brand {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .tb-brand span { color: var(--gold-light); }
+  .tb-sep { color: rgba(246, 242, 234, 0.25); }
+  .tb-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(246, 242, 234, 0.6);
+  }
+  .tb-btn {
+    background: rgba(246, 242, 234, 0.08);
+    border: 1px solid rgba(246, 242, 234, 0.16);
+    color: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .tb-btn:hover { background: rgba(232, 184, 75, 0.2); border-color: var(--gold-light); }
+  .tb-btn.primary { background: var(--gold); color: var(--earth); border-color: var(--gold); font-weight: 500; }
+  .tb-btn.primary:hover { background: var(--gold-light); }
+
+  /* ── BOTTOM NAVIGATION BAR (hidden in print) ── */
+  .deck-nav {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(29, 23, 14, 0.94);
+    border: 1px solid rgba(232, 184, 75, 0.25);
+    border-radius: 99px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 100;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  }
+  .nav-arrow {
+    background: rgba(246, 242, 234, 0.08);
+    border: none;
+    color: var(--cream);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .nav-arrow:hover { background: var(--gold); color: var(--earth); }
+  .slide-dots { display: flex; gap: 6px; }
+  .s-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: rgba(246, 242, 234, 0.22);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .s-dot.active { width: 22px; background: var(--gold-light); }
+  .slide-counter {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(246, 242, 234, 0.72);
+    min-width: 52px;
+    text-align: center;
+  }
+
+  /* ── SLIDE CONTAINER ── */
+  .deck-stage {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .slide {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--cream);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    padding: 46px 56px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+    border: 1px solid rgba(232, 184, 75, 0.16);
+  }
+
+  .slide.dark {
+    background: var(--earth);
+    color: var(--cream);
+  }
+  .slide.sage-bg {
+    background: linear-gradient(135deg, #21301E 0%, #1D170E 100%);
+    color: var(--cream);
+  }
+
+  /* Slide mode (single slide vs all slides) */
+  body.present-mode .slide { display: none; }
+  body.present-mode .slide.current { display: flex; }
+
+  /* ── SHARED SLIDE ELEMENTS ── */
+  .slide-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+  }
+  .slide.dark .slide-top, .slide.sage-bg .slide-top {
+    border-bottom-color: var(--border-light);
+  }
+  .s-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .slide.dark .s-tag, .slide.sage-bg .s-tag { color: var(--gold-light); }
+  .s-meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .slide.dark .s-meta, .slide.sage-bg .s-meta { color: rgba(246, 242, 234, 0.45); }
+
+  .slide-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .slide.dark .slide-foot, .slide.sage-bg .slide-foot {
+    border-top-color: var(--border-light);
+    color: rgba(246, 242, 234, 0.42);
+  }
+
+  .s-h1 {
+    font-family: var(--font-serif);
+    font-size: 58px;
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+  }
+  .s-h2 {
+    font-family: var(--font-serif);
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 1.08;
+    margin-bottom: 12px;
+  }
+  .s-h1 em, .s-h2 em { font-style: italic; color: var(--gold); }
+  .slide.dark .s-h1 em, .slide.dark .s-h2 em,
+  .slide.sage-bg .s-h1 em, .slide.sage-bg .s-h2 em { color: var(--gold-light); }
+
+  .s-lead {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--earth-text);
+    line-height: 1.65;
+    max-width: 780px;
+  }
+  .slide.dark .s-lead, .slide.sage-bg .s-lead { color: rgba(246, 242, 234, 0.72); }
+
+  .s-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+  /* Grids & Cards */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 22px;
+  }
+  .slide.dark .card, .slide.sage-bg .card {
+    background: rgba(246, 242, 234, 0.045);
+    border-color: rgba(246, 242, 234, 0.12);
+  }
+  .card h3 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .card p {
+    font-size: 13px;
+    color: var(--earth-text);
+    line-height: 1.6;
+  }
+  .slide.dark .card p, .slide.sage-bg .card p { color: rgba(246, 242, 234, 0.68); }
+
+  .kpi-num {
+    font-family: var(--font-serif);
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--gold);
+    line-height: 1.05;
+    margin-bottom: 4px;
+  }
+  .slide.dark .kpi-num, .slide.sage-bg .kpi-num { color: var(--gold-light); }
+  .kpi-lbl {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .slide.dark .kpi-lbl, .slide.sage-bg .kpi-lbl { color: rgba(246, 242, 234, 0.55); }
+
+  .pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 1px solid rgba(200, 146, 42, 0.35);
+    color: var(--gold);
+    background: rgba(200, 146, 42, 0.1);
+  }
+  .slide.dark .pill, .slide.sage-bg .pill { color: var(--gold-light); }
+
+  table.clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.clean-table th, table.clean-table td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  table.clean-table th {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--cream-deep);
+  }
+  table.clean-table td.num {
+    font-family: var(--font-mono);
+    text-align: right;
+    font-weight: 500;
+  }
+
+  /* ── PRINT / PDF EXPORT (EXACT 10-PAGE 16:9 LANDSCAPE) ── */
+  @media print {
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+    html, body {
+      background: #fff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      display: block !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .deck-toolbar, .deck-nav { display: none !important; }
+    .deck-stage {
+      max-width: none !important;
+      gap: 0 !important;
+      display: block !important;
+    }
+    .slide, body.present-mode .slide {
+      display: flex !important;
+      width: 1280px !important;
+      height: 720px !important;
+      aspect-ratio: auto !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+      page-break-after: always !important;
+      break-after: page !important;
+    }
+    .slide:last-child {
+      page-break-after: auto !important;
+      break-after: auto !important;
+    }
+  }
+</style>
+</head>
+<body class="present-mode">
+
+<!-- TOP TOOLBAR -->
+<div class="deck-toolbar">
+  <div class="tb-left">
+    <a href="index.html" class="tb-brand">Volt<span>erra</span></a>
+    <span class="tb-sep">|</span>
+    <span class="tb-label">2026 Investor Overview · 10 Slides</span>
+  </div>
+  <div class="tb-right">
+    <button class="tb-btn" id="toggle-view-btn">Grid View</button>
+    <button class="tb-btn primary" onclick="window.print()">Print / Save PDF</button>
+    <a href="index.html" class="tb-btn">← Back to Site</a>
+  </div>
+</div>
+
+<!-- SLIDES -->
+<main class="deck-stage" id="deck-stage">
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide dark current" data-slide="1">
+    <div class="slide-top">
+      <span class="s-tag">Volterra Energy Corp. · Southern Alberta, Canada</span>
+      <span class="s-meta">Confidential Investor Overview · 2026</span>
+    </div>
+    <div class="s-body" style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:40px;align-items:center;">
+      <div>
+        <div class="pill" style="margin-bottom:20px;">Patent Pending · Canada &amp; United States</div>
+        <h1 class="s-h1" style="margin-bottom:22px;">Where the <em>land</em><br>generates<br>everything.</h1>
+        <p class="s-lead" style="margin-bottom:28px;">Canada's most integrated regenerative energy farm — combining elevated 550W bifacial solar, complementary wind capture, and patent-pending land-use infrastructure on Alberta's sunniest ground.</p>
+        <div class="grid-3" style="max-width:520px;">
+          <div><div class="kpi-num" style="font-size:30px;">320+</div><div class="kpi-lbl">Sunny Days / Yr</div></div>
+          <div><div class="kpi-num" style="font-size:30px;">6+</div><div class="kpi-lbl">Revenue Streams</div></div>
+          <div><div class="kpi-num" style="font-size:30px;">~4.8yr</div><div class="kpi-lbl">Est. Pilot Payback</div></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;align-items:center;">
+        <svg viewBox="0 0 340 340" width="320" height="320">
+          <circle cx="170" cy="170" r="154" fill="none" stroke="rgba(232,184,75,0.14)" stroke-width="1"/>
+          <circle cx="170" cy="170" r="118" fill="none" stroke="rgba(232,184,75,0.22)" stroke-width="1" stroke-dasharray="4 6"/>
+          <circle cx="170" cy="170" r="82" fill="none" stroke="rgba(232,184,75,0.32)" stroke-width="1"/>
+          <circle cx="170" cy="170" r="36" fill="#E8B84B"/>
+          <circle cx="170" cy="170" r="56" fill="rgba(232,184,75,0.15)"/>
+          <line x1="26" y1="242" x2="314" y2="242" stroke="rgba(246,242,234,0.25)" stroke-width="1"/>
+          <polygon points="62,236 138,216 146,224 70,244" fill="#2A6BB0" stroke="#7BB2E8" stroke-width="1"/>
+          <polygon points="168,236 244,216 252,224 176,244" fill="#2A6BB0" stroke="#7BB2E8" stroke-width="1"/>
+          <ellipse cx="110" cy="240" rx="28" ry="6" fill="#6E9467" opacity="0.8"/>
+          <ellipse cx="215" cy="240" rx="28" ry="6" fill="#6E9467" opacity="0.8"/>
+          <text x="170" y="294" font-family="DM Mono, monospace" font-size="10" fill="rgba(246,242,234,0.55)" text-anchor="middle" letter-spacing="2">LETHBRIDGE · 49.7°N</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Volterra — Regenerative Energy Farms</span>
+      <span>01 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: THE PROBLEM -->
+  <section class="slide" data-slide="2">
+    <div class="slide-top">
+      <span class="s-tag">01 · The Problem</span>
+      <span class="s-meta">Why Single-Use Solar Underperforms</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-h2">Conventional solar farms waste <em>land</em>,<br>suffer intermittency, and rely on one price.</h2>
+      <p class="s-lead" style="margin-bottom:26px;">Traditional utility solar takes productive farmland offline for 30 years while exposing owners to wholesale power volatility and seasonal generation troughs.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="kpi-num">1x</div>
+          <h3>Single-Use Land Lockup</h3>
+          <p>Ground-mounted racks sterilize arable soil beneath panels, creating rural zoning friction and foregoing agricultural productivity on prime Alberta land.</p>
+        </div>
+        <div class="card">
+          <div class="kpi-num">62%</div>
+          <h3>Seasonal Generation Skew</h3>
+          <p>In Southern Alberta, 62% of solar yield falls between April and September — leaving single-technology solar assets underutilized during winter demand peaks.</p>
+        </div>
+        <div class="card">
+          <div class="kpi-num">1 Stream</div>
+          <h3>Commodity Price Exposure</h3>
+          <p>Relying solely on wholesale electricity exposes returns to AESO pool price swings, extending capital payback to 8–12+ years without stacked revenue.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Volterra — Regenerative Energy Farms</span>
+      <span>02 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: THE SOLUTION -->
+  <section class="slide" data-slide="3">
+    <div class="slide-top">
+      <span class="s-tag">02 · The Volterra Solution</span>
+      <span class="s-meta">Three Vertical Layers · One Owned Parcel</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-h2">Stacked energy and <em>land-use</em> infrastructure.</h2>
+      <p class="s-lead" style="margin-bottom:24px;">Volterra re-engineers the physical footprint of a solar farm into three co-productive layers sharing one land title, structural backbone, and grid connection.</p>
+      <div class="grid-3">
+        <div class="card" style="border-top:4px solid var(--sky);">
+          <span class="kpi-lbl">Layer 01 · Above Ground</span>
+          <h3 style="margin-top:6px;">Solar + Wind Canopy</h3>
+          <p>Elevated 550W bifacial panels (42° tilt, 30-yr warranty) paired with complementary wind capture for year-round, day-and-night generation smoothing.</p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--sage);">
+          <span class="kpi-lbl">Layer 02 · Ground Level</span>
+          <h3 style="margin-top:6px;">Agrivoltaic Crop Zone</h3>
+          <p>Full clearance beneath elevated arrays preserves crop production, reduces soil heat stress &amp; water loss, and integrates rainwater capture channels.</p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--gold);background:#FAF4E8;">
+          <span class="kpi-lbl" style="color:var(--gold);">Layer 03 · Subsurface (NDA)</span>
+          <h3 style="margin-top:6px;">Proprietary Systems</h3>
+          <p>Cistern storage, micro-recovery, and four patent-pending revenue modules built directly into the site infrastructure. Full specifications under mutual NDA.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Volterra — Regenerative Energy Farms</span>
+      <span>03 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: WHY LETHBRIDGE, ALBERTA -->
+  <section class="slide" data-slide="4">
+    <div class="slide-top">
+      <span class="s-tag">03 · Location Advantage</span>
+      <span class="s-meta">Lethbridge County, Southern Alberta · 49.7°N</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-h2">Canada's #1 convergence of <em>sun</em>,<br><em>wind</em>, and agricultural GDP.</h2>
+      <div class="grid-2" style="margin-top:16px;align-items:center;">
+        <div class="grid-2" style="gap:14px;">
+          <div class="card">
+            <div class="kpi-num">1,330</div>
+            <div class="kpi-lbl">kWh / kWp · NRCan</div>
+            <p style="margin-top:6px;">320+ sunny days/yr; outperforms Calgary (+3%) and ranks top-4 across Alberta.</p>
+          </div>
+          <div class="card">
+            <div class="kpi-num">#1</div>
+            <div class="kpi-lbl">Wind Corridor in Canada</div>
+            <p style="margin-top:6px;">Winter chinook winds peak when solar irradiance dips — stabilizing annual yield.</p>
+          </div>
+          <div class="card">
+            <div class="kpi-num">$22.7k</div>
+            <div class="kpi-lbl">2026 Median Farmland / Ac</div>
+            <p style="margin-top:6px;">Lethbridge County is #1 in AB (334% above provincial median); serviced 1–5 ac parcels $50k–$95k/ac.</p>
+          </div>
+          <div class="card">
+            <div class="kpi-num">$1B+</div>
+            <div class="kpi-lbl">County Annual Ag GDP</div>
+            <p style="margin-top:6px;">Established irrigation, grid lines, farm labour, and University of Lethbridge research ecosystem.</p>
+          </div>
+        </div>
+        <div class="card" style="padding:22px;">
+          <div class="kpi-lbl" style="margin-bottom:10px;">NRCan Lethbridge Solar (kWh/kWp) vs. Chinook Wind Profile</div>
+          <svg viewBox="0 0 420 190" width="100%">
+            <line x1="28" y1="160" x2="405" y2="160" stroke="rgba(29,23,14,0.12)" stroke-width="1"/>
+            <line x1="28" y1="100" x2="405" y2="100" stroke="rgba(29,23,14,0.08)" stroke-width="1"/>
+            <line x1="28" y1="40" x2="405" y2="40" stroke="rgba(29,23,14,0.08)" stroke-width="1"/>
+            <!-- 12 Solar Bars (Jan-Dec) -->
+            <rect x="34"  y="96"  width="18" height="64"  rx="2" fill="#E2C07A"/>
+            <rect x="65"  y="86"  width="18" height="74"  rx="2" fill="#E2C07A"/>
+            <rect x="96"  y="65"  width="18" height="95"  rx="2" fill="#E2C07A"/>
+            <rect x="127" y="60"  width="18" height="100" rx="2" fill="#E2C07A"/>
+            <rect x="158" y="55"  width="18" height="105" rx="2" fill="#E2C07A"/>
+            <rect x="189" y="52"  width="18" height="108" rx="2" fill="#E2C07A"/>
+            <rect x="220" y="40"  width="18" height="120" rx="2" fill="#C8922A"/>
+            <rect x="251" y="54"  width="18" height="106" rx="2" fill="#E2C07A"/>
+            <rect x="282" y="68"  width="18" height="92"  rx="2" fill="#E2C07A"/>
+            <rect x="313" y="80"  width="18" height="80"  rx="2" fill="#E2C07A"/>
+            <rect x="344" y="104" width="18" height="56"  rx="2" fill="#E2C07A"/>
+            <rect x="375" y="114" width="18" height="46"  rx="2" fill="#E2C07A"/>
+            <!-- Inverse Wind Polyline -->
+            <polyline points="43,34 74,42 105,46 136,52 167,60 198,70 229,78 260,75 291,62 322,46 353,32 384,26" fill="none" stroke="#3D5B39" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="43"  y="175" font-family="DM Mono, monospace" font-size="8" fill="#7C705E" text-anchor="middle">J</text>
+            <text x="74"  y="175" font-family="DM Mono, monospace" font-size="8" fill="#7C705E" text-anchor="middle">F</text>
+            <text x="105" y="175" font-family="DM Mono, monospace" font-size="8" fill="#7C705E" text-anchor="middle">M</text>
+            <text x="136" y="175" font-family="DM Mono, monospace" font-size="8" fill="#7C705E" text-anchor="middle">A</text>
+            <text x="167" y="175" font-family="DM Mono, monospace" font-size="8" fill="#7C705E" text-anchor="middle">M</text>
+            <text x="198" y="175" font-family="DM Mono, monospace" font-size="8" fill="#7C705E" text-anchor="middle">J</text>
+            <text x="229" y="175" font-family="DM Mono, monospace" font-size="8" fill="#1D170E" text-anchor="middle" font-weight="600">J</text>
+            <text x="260" y="175" font-family="DM Mono, monospace" font-size="8" fill="#7C705E" text-anchor="middle">A</text>
+            <text x="291" y="175" font-family="DM Mono, monospace" font-size="8" fill="#7C705E" text-anchor="middle">S</text>
+            <text x="322" y="175" font-family="DM Mono, monospace" font-size="8" fill="#7C705E" text-anchor="middle">O</text>
+            <text x="353" y="175" font-family="DM Mono, monospace" font-size="8" fill="#7C705E" text-anchor="middle">N</text>
+            <text x="384" y="175" font-family="DM Mono, monospace" font-size="8" fill="#7C705E" text-anchor="middle">D</text>
+          </svg>
+          <p style="font-size:12px;margin-top:8px;"><strong>Counter-cyclical synergy:</strong> July peaks at 153 kWh/kWp solar while Nov–Feb chinooks deliver maximum wind output + winter snow albedo gain.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Volterra — Regenerative Energy Farms</span>
+      <span>04 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: SYSTEM ARCHITECTURE & IP MOAT -->
+  <section class="slide dark" data-slide="5">
+    <div class="slide-top">
+      <span class="s-tag">04 · Technology &amp; IP Moat</span>
+      <span class="s-meta">Active Patent Applications · Canada &amp; United States</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-h2">Engineered hardware meets <em>patent-pending</em><br>integrated infrastructure.</h2>
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="card">
+          <div class="pill" style="margin-bottom:12px;">Disclosed Engineering</div>
+          <h3>Elevated Bifacial + Wind Backbone</h3>
+          <p style="margin-bottom:12px;">250 commercial 550W bifacial panels on the 0.5-acre founding site deliver <strong>137.5 kW</strong> — intentionally sized under Alberta's <strong>150 kW Small Micro-Generator</strong> threshold for retail-rate export credits.</p>
+          <p>42° south tilt with rear-side snow/crop reflection adds 10–15% annual yield (~195,000 kWh/yr), backed by 30-year linear performance warranties.</p>
+        </div>
+        <div class="card" style="border-color:rgba(232,184,75,0.35);background:rgba(200,146,42,0.08);">
+          <div class="pill" style="margin-bottom:12px;">Patent Pending · Mutual NDA</div>
+          <h3>Integrated Mounting &amp; Subsurface IP</h3>
+          <p style="margin-bottom:12px;">Volterra's mounting infrastructure incorporates a proprietary water-capture and micro-energy recovery assembly feeding subsurface systems directly below the array.</p>
+          <p>All structural innovations, recovery methodologies, and subsurface revenue modules are covered by active Canadian and US patent filings. Technical schematics are shared exclusively under mutual NDA.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Volterra — Regenerative Energy Farms</span>
+      <span>05 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: MULTI-STREAM REVENUE MODEL -->
+  <section class="slide" data-slide="6">
+    <div class="slide-top">
+      <span class="s-tag">05 · Business Model</span>
+      <span class="s-meta">6+ Independent Revenue Streams · 1 Asset Base</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-h2">Two public energy pillars.<br><em>Four</em> NDA-protected proprietary verticals.</h2>
+      <div class="grid-2" style="margin-top:18px;align-items:center;">
+        <div>
+          <table class="clean-table">
+            <thead>
+              <tr><th>Revenue Stream</th><th>Visibility</th><th style="text-align:right;">0.5-Ac Yr 1</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Bifacial Solar (137.5 kW)</strong></td><td>Public</td><td class="num">$26,500</td></tr>
+              <tr><td><strong>2. Complementary Wind</strong></td><td>Public</td><td class="num">$9,500</td></tr>
+              <tr style="background:rgba(61,91,57,0.05);"><td>3. Proprietary Stream #1</td><td>NDA</td><td class="num" style="color:var(--sage);">Locked</td></tr>
+              <tr style="background:rgba(61,91,57,0.05);"><td>4. Proprietary Stream #2</td><td>NDA</td><td class="num" style="color:var(--sage);">Locked</td></tr>
+              <tr style="background:rgba(61,91,57,0.05);"><td>5. Proprietary Stream #3</td><td>NDA</td><td class="num" style="color:var(--sage);">Locked</td></tr>
+              <tr style="background:rgba(61,91,57,0.05);"><td>6. Proprietary Stream #4</td><td>NDA</td><td class="num" style="color:var(--sage);">Locked</td></tr>
+              <tr style="background:var(--earth);color:var(--cream);">
+                <td style="color:var(--cream);"><strong>Total Projected Yr 1 Revenue</strong></td>
+                <td style="color:var(--gold-light);">Combined</td>
+                <td class="num" style="color:var(--gold-light);">$95,000+</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+          <div>
+            <div class="kpi-lbl" style="margin-bottom:8px;">Revenue Resilience Split (0.5-Acre Pilot)</div>
+            <div style="height:18px;border-radius:99px;overflow:hidden;display:flex;margin-bottom:10px;">
+              <div style="width:28%;background:var(--gold);"></div>
+              <div style="width:10%;background:var(--sky);"></div>
+              <div style="width:62%;background:var(--sage);"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:var(--muted);">
+              <span>28% Solar</span><span>10% Wind</span><span style="color:var(--sage);font-weight:600;">62% Proprietary (NDA)</span>
+            </div>
+          </div>
+          <p><strong>Why this matters:</strong> Disclosed solar and wind alone establish a bankable utility floor (~38% of revenue). The four patent-pending verticals utilize the exact same land and electrical tie-in to lift asset yield by 2.6x with minimal added OpEx.</p>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--sage);text-transform:uppercase;letter-spacing:0.1em;">Full line-by-line model available under mutual NDA</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Volterra — Regenerative Energy Farms</span>
+      <span>06 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: 0.5-ACRE PILOT ECONOMICS -->
+  <section class="slide" data-slide="7">
+    <div class="slide-top">
+      <span class="s-tag">06 · Unit Economics (2026)</span>
+      <span class="s-meta">0.5-Acre Founding Pilot vs. Commercial Scaling (CAD)</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-h2">Bankable pilot economics that <em>compound</em><br>with scale.</h2>
+      <div class="grid-4" style="margin:14px 0 22px;">
+        <div class="card"><div class="kpi-num">$640k</div><div class="kpi-lbl">0.5-Ac Gross CapEx</div></div>
+        <div class="card"><div class="kpi-num" style="color:var(--sage);">~$185k</div><div class="kpi-lbl">30% ITC + Grants Est.</div></div>
+        <div class="card"><div class="kpi-num">$455k</div><div class="kpi-lbl">Net Effective CapEx</div></div>
+        <div class="card"><div class="kpi-num" style="color:var(--sage);">~4.8 yrs</div><div class="kpi-lbl">Est. Simple Payback</div></div>
+      </div>
+      <table class="clean-table">
+        <thead>
+          <tr>
+            <th>Installation Scale</th>
+            <th>Solar Capacity</th>
+            <th>Est. Output / Yr</th>
+            <th style="text-align:right;">Gross CapEx</th>
+            <th style="text-align:right;">Net CapEx (Post-ITC)</th>
+            <th style="text-align:right;">Proj. Yr 1 Rev</th>
+            <th style="text-align:right;">Payback</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#FAF4E8;">
+            <td><strong>0.5 ac Founding Pilot</strong></td><td>137.5 kW (&lt;150 kW)</td><td>~195,000 kWh</td>
+            <td class="num">$640k</td><td class="num">$455k</td><td class="num" style="color:var(--sage);">$95,000+</td><td class="num">~4.8 yrs</td>
+          </tr>
+          <tr>
+            <td><strong>1.0 ac Single Site</strong></td><td>275 kW</td><td>~390,000 kWh</td>
+            <td class="num">$1.18M</td><td class="num">$830k</td><td class="num" style="color:var(--sage);">$188,000+</td><td class="num">~4.4 yrs</td>
+          </tr>
+          <tr>
+            <td><strong>2.5 ac Commercial</strong></td><td>687.5 kW</td><td>~975,000 kWh</td>
+            <td class="num">$2.75M</td><td class="num">$1.93M</td><td class="num" style="color:var(--sage);">$465,000+</td><td class="num">~4.1 yrs</td>
+          </tr>
+          <tr>
+            <td><strong>5.0 ac Regional Farm</strong></td><td>1.38 MW</td><td>~1,950,000 kWh</td>
+            <td class="num">$5.20M</td><td class="num">$3.64M</td><td class="num" style="color:var(--sage);">$920,000+</td><td class="num">~4.0 yrs</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-foot">
+      <span>Volterra — Regenerative Energy Farms · All figures CAD</span>
+      <span>07 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: POLICY, GRANTS & TAX ADVANTAGE -->
+  <section class="slide sage-bg" data-slide="8">
+    <div class="slide-top">
+      <span class="s-tag">07 · Capital Efficiency &amp; Incentives</span>
+      <span class="s-meta">2026 Federal &amp; Alberta Non-Dilutive Stack</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-h2">Up to <em>30%+</em> non-dilutive capital<br>de-risking early deployment.</h2>
+      <p class="s-lead" style="margin-bottom:24px;">Volterra stacks active Canadian federal clean-tech tax credits with Alberta innovation grants and university research co-funding — substantially reducing net equity required.</p>
+      <div class="grid-2" style="gap:16px;">
+        <div class="card">
+          <div class="kpi-num" style="font-size:32px;">30% ITC</div>
+          <h3>Federal Clean Technology Tax Credit</h3>
+          <p>Refundable federal tax credit for taxable Canadian corporations on qualifying solar and fixed storage equipment acquired through December 31, 2033 (15% in 2034).</p>
+        </div>
+        <div class="card">
+          <div class="kpi-num" style="font-size:32px;">Class 43.1/43.2</div>
+          <h3>Accelerated Capital Cost Allowance</h3>
+          <p>Rapid tax depreciation on clean energy generation equipment improves early-year cash flow and after-tax IRR for corporate project entities.</p>
+        </div>
+        <div class="card">
+          <div class="kpi-num" style="font-size:32px;">Up to $250k</div>
+          <h3>Emissions Reduction Alberta (ERA)</h3>
+          <p>Commercial energy efficiency &amp; clean-tech grant pathway plus Alberta's Innovation Employment Grant (IEG, $385M 3-yr allocation) for proprietary R&amp;D.</p>
+        </div>
+        <div class="card">
+          <div class="kpi-num" style="font-size:32px;">Mitacs + UofL</div>
+          <h3>University of Lethbridge Living Lab</h3>
+          <p>Agrivoltaic research partnership qualifies the founding site as a living research lab — unlocking Mitacs co-funded engineering &amp; agronomic validation.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Volterra — Regenerative Energy Farms</span>
+      <span>08 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: ROADMAP -->
+  <section class="slide" data-slide="9">
+    <div class="slide-top">
+      <span class="s-tag">08 · Execution Roadmap</span>
+      <span class="s-meta">2026 – 2029 Deployment Trajectory</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-h2">De-risk on <em>0.5 acres</em>, then replicate<br>across Southern Alberta.</h2>
+      <div class="grid-3" style="margin-top:22px;">
+        <div class="card" style="border-top:4px solid var(--gold);">
+          <div class="kpi-lbl" style="color:var(--gold);">Phase 1 · 2026–2027</div>
+          <h3 style="margin-top:6px;">0.5-Acre Founding Pilot</h3>
+          <p style="margin-bottom:10px;">Acquire serviced Lethbridge parcel, secure AESO &lt;150 kW micro-gen tie-in, deploy 137.5 kW bifacial solar + wind + proprietary subsurface stack.</p>
+          <div class="pill">Target: $95k+ Yr 1 Rev</div>
+        </div>
+        <div class="card" style="border-top:4px solid var(--sage);">
+          <div class="kpi-lbl" style="color:var(--sage);">Phase 2 · 2027–2028</div>
+          <h3 style="margin-top:6px;">Commercial Scale (2.5–5 Ac)</h3>
+          <p style="margin-bottom:10px;">Publish U of Lethbridge agrivoltaic validation data, finalize CA/US patent prosecution, and deploy 0.7–1.4 MW commercial-scale installations.</p>
+          <div class="pill" style="color:var(--sage);border-color:rgba(61,91,57,0.3);background:rgba(61,91,57,0.08);">Target: $465k–$920k+ Rev</div>
+        </div>
+        <div class="card" style="border-top:4px solid var(--earth);">
+          <div class="kpi-lbl">Phase 3 · 2028–2029</div>
+          <h3 style="margin-top:6px;">Multi-Site &amp; Licensing</h3>
+          <p style="margin-bottom:10px;">Expand owned portfolio across Southern Alberta's solar-wind corridor and license Volterra's patented mounting + subsurface stack to third-party landowners.</p>
+          <div class="pill" style="color:var(--earth);border-color:var(--border);background:var(--cream-deep);">Asset-Light IP Scale</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Volterra — Regenerative Energy Farms</span>
+      <span>09 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: THE ASK & NDA NEXT STEPS -->
+  <section class="slide dark" data-slide="10">
+    <div class="slide-top">
+      <span class="s-tag">09 · Capital Partners &amp; Next Steps</span>
+      <span class="s-meta">Founding Installation Raise</span>
+    </div>
+    <div class="s-body" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:36px;align-items:center;">
+      <div>
+        <h2 class="s-h2" style="font-size:46px;">Partner on the <em>founding</em><br>Lethbridge installation.</h2>
+        <p class="s-lead" style="margin-bottom:24px;">We are inviting aligned early-stage investors and strategic infrastructure partners to fund our 0.5-acre founding pilot — backed by owned Southern Alberta land, 30% Federal Clean Tech ITC eligibility, and patent-pending multi-stream IP.</p>
+        <div class="grid-2" style="gap:14px;">
+          <div class="card">
+            <div class="kpi-num" style="font-size:28px;">$455k</div>
+            <div class="kpi-lbl">Net Pilot Capital (Post-ITC)</div>
+          </div>
+          <div class="card">
+            <div class="kpi-num" style="font-size:28px;">$25k+</div>
+            <div class="kpi-lbl">Partner Ticket Tiers</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:28px;border-color:rgba(232,184,75,0.3);">
+        <div class="pill" style="margin-bottom:14px;">Data Room Access</div>
+        <h3 style="font-size:26px;margin-bottom:10px;">Unlock the Full Model Under NDA</h3>
+        <p style="margin-bottom:16px;">Verified investors receive immediate access to:</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:rgba(246,242,234,0.8);margin-bottom:20px;">
+          <li>• Line-by-line breakdown of all 6+ revenue streams</li>
+          <li>• CA &amp; US patent-pending technical architecture</li>
+          <li>• Lethbridge parcel &amp; AESO interconnection specs</li>
+          <li>• 5-year pro forma &amp; ITC / grant schedule</li>
+        </ul>
+        <div style="border-top:1px solid var(--border-light);padding-top:14px;font-family:var(--font-mono);font-size:11px;color:var(--gold-light);">
+          nicholas-fernandes.github.io/Volterra<br>
+          <span style="color:rgba(246,242,234,0.55);font-size:10px;">Mutual NDA provided within 48 hours of request</span>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>© 2026 Volterra Energy Corp. · Lethbridge, Alberta, Canada</span>
+      <span>10 / 10</span>
+    </div>
+  </section>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<div class="deck-nav" id="deck-nav">
+  <button class="nav-arrow" id="prev-slide" aria-label="Previous slide">←</button>
+  <div class="slide-dots" id="slide-dots"></div>
+  <span class="slide-counter" id="slide-counter">01 / 10</span>
+  <button class="nav-arrow" id="next-slide" aria-label="Next slide">→</button>
+</div>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const dotsWrap = document.getElementById('slide-dots');
+const counter = document.getElementById('slide-counter');
+const toggleViewBtn = document.getElementById('toggle-view-btn');
+let current = 0;
+
+slides.forEach((_, idx) => {
+  const dot = document.createElement('button');
+  dot.className = 's-dot' + (idx === 0 ? ' active' : '');
+  dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+  dot.addEventListener('click', () => goToSlide(idx));
+  dotsWrap.appendChild(dot);
+});
+
+function goToSlide(idx) {
+  current = (idx + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle('current', i === current));
+  dotsWrap.querySelectorAll('.s-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+  if (!document.body.classList.contains('present-mode')) {
+    slides[current].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+document.getElementById('prev-slide').addEventListener('click', () => goToSlide(current - 1));
+document.getElementById('next-slide').addEventListener('click', () => goToSlide(current + 1));
+
+toggleViewBtn.addEventListener('click', () => {
+  const isPresent = document.body.classList.toggle('present-mode');
+  toggleViewBtn.textContent = isPresent ? 'Grid View' : 'Slide View';
+  if (isPresent) goToSlide(current);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    e.preventDefault();
+    goToSlide(current + 1);
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    goToSlide(current - 1);
+  }
+});
+</script>
+</body>
+</html>
