@@ -637,7 +637,7 @@
       <h2 class="s-h2">Two public energy pillars.<br><em>Four</em> NDA-protected proprietary verticals.</h2>
       <div class="grid-2" style="margin-top:18px;align-items:center;">
         <div>
-          <table class="clean-table">
+          <table class="clean-table" tabindex="0">
             <thead>
               <tr><th>Revenue Stream</th><th>Visibility</th><th style="text-align:right;">0.5-Ac Yr 1</th></tr>
             </thead>
@@ -693,7 +693,7 @@
         <div class="card"><div class="kpi-num">$455k</div><div class="kpi-lbl">Net Effective CapEx</div></div>
         <div class="card"><div class="kpi-num" style="color:var(--sage);">~4.8 yrs</div><div class="kpi-lbl">Net CapEx / Yr 1 Rev*</div></div>
       </div>
-      <table class="clean-table">
+      <table class="clean-table" tabindex="0">
         <thead>
           <tr>
             <th>Installation Scale</th>
@@ -914,6 +914,10 @@ toggleViewBtn.addEventListener('click', () => {
 
 document.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const scrollTable = e.target && e.target.closest('table.clean-table');
+  if (scrollTable && scrollTable.scrollWidth > scrollTable.clientWidth && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    return;
+  }
   const isInteractive = e.target && e.target.closest('button, a, input, textarea, select');
   if (e.key === 'ArrowRight' || (e.key === ' ' && !isInteractive)) {
     e.preventDefault();
